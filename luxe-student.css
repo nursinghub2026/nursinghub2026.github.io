@@ -652,3 +652,7 @@ body.fd[data-theme=dark] .profile-meta,html[data-theme=dark] body.fd .profile-me
 body.fd[data-theme=dark] :is(.profile-icon,.profile-icon i),html[data-theme=dark] body.fd :is(.profile-icon,.profile-icon i){color:#f0d58a!important}
 body.fd[data-theme=dark] .profile-icon,html[data-theme=dark] body.fd .profile-icon{background:rgba(255,255,255,.08)!important;border-color:rgba(240,213,138,.5)!important}
 body.fd[data-theme=dark] .profile-card h3 i,html[data-theme=dark] body.fd .profile-card h3 i{color:#f0d58a!important}
+
+/* v31mark */
+body.fd.theory .ph,body.fd[data-theme=dark].theory .ph,body.fd[data-theme=light].theory .ph{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important}
+body.fd.theory .ph p{max-width:100%;overflow-wrap:anywhere}
