@@ -25,7 +25,7 @@ Object.keys(T).forEach(function(key){html+='<button type="button" class="pg-t" d
 html+='<button type="button" class="pg-t" data-k="none" style="--a:#4a5568;--b:#1a202c"><i class="fa-solid fa-ban"></i><span>بدون صورة</span></button>';
 g.innerHTML=html;sel.parentNode.insertBefore(g,sel);
 function mark(){g.querySelectorAll('.pg-t').forEach(function(x){x.classList.toggle('on',x.dataset.k===sel.value)})}
-function setPrev(){var im=d.getElementById('pushPreviewImage');if(!im)return;var v=sel.value;if(v!=='custom'&&v!=='none'&&T[v]){im.src='notification-images/v2/'+v+'.png'}}
+function setPrev(){var im=d.getElementById('pushPreviewImage');if(!im)return;var v=sel.value;if(v!=='custom'&&v!=='none'&&T[v]){im.src='notification-images/'+v+'.png?v=2'}}
 g.addEventListener('click',function(e){var t=e.target.closest('.pg-t');if(!t)return;sel.value=t.dataset.k;sel.dispatchEvent(new Event('change',{bubbles:true}));if(window.NPHBanner&&NPHBanner.setTheme&&T[t.dataset.k])NPHBanner.setTheme(t.dataset.k)});
 sel.addEventListener('change',function(){mark();setPrev()});mark();setPrev();
 })();
