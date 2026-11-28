@@ -1,1 +1,4 @@
-/* intentionally empty: identity is used outside the UI only (icons, link preview, notifications) */
+/* FOUNDATIONS identity (Single Ring) - TRIAL pages only. Student: footer credit. Admin: login screen only. */
+.credit::before,body.fd .credit::before{content:"";display:block;width:36px;height:36px;margin-bottom:6px;background:url(fdq-mark.svg) center/contain no-repeat;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+html body.fd.adm .lgx .lgc .mk,html body .lgx .lgc .mk{width:84px!important;height:84px!important;border-radius:0!important;background:url(fdq-mark.svg) center/contain no-repeat!important;box-shadow:none!important;font-size:0!important;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+html body.fd.adm .lgx .lgc .mk i,html body .lgx .lgc .mk i{display:none!important}
