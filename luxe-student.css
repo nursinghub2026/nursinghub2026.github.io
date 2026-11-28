@@ -688,3 +688,11 @@ body.fd:not([data-theme=dark]) .menu{border-left-color:rgba(120,165,220,.5)!impo
 body.fd:not([data-theme=dark]) .menu::-webkit-scrollbar-thumb{background:#ffc933}
 body.fd .tr.t1{background-image:linear-gradient(135deg,rgba(255,201,51,.5),rgba(255,230,140,.25))!important}
 body.fd:not([data-theme=dark]) .lec-extra-chip:empty,body.fd:not([data-theme=dark]) .sect .pill:empty{background:rgba(255,255,255,.7)!important}
+
+/* v35mark leftovers */
+body.fd .credit .cn{background:var(--G33)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+body.fd .credit,body.fd .menu-emblem,body.fd .ha-heading-icon{border-color:rgba(255,201,51,.45)!important}
+body.fd .dots button.on{background:#ffc933!important}
+body.fd:not([data-theme=dark]) small{color:#35506e}
+body.fd:not([data-theme=dark]) .menu small,body.fd:not([data-theme=dark]) .menu-heading small{color:#1d5fa8!important}
+body.fd:not([data-theme=dark]) .tr.t1{background-image:linear-gradient(135deg,rgba(255,214,90,.55),rgba(255,240,170,.3))!important}
