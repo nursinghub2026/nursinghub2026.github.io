@@ -701,3 +701,7 @@ body.fd:not([data-theme=dark]) .tr.t1{background-image:linear-gradient(135deg,rg
 body.fd[data-theme=light] #site-menu .menu-group a .mi,body.fd:not([data-theme=dark]) #site-menu .mi{background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(222,238,255,.75))!important;border:1px solid rgba(120,165,220,.5)!important;color:#f0b000!important}
 body.fd:not([data-theme=dark]) #site-menu .mi i{color:#f0b000!important;-webkit-text-fill-color:#f0b000!important;filter:drop-shadow(0 0 .6px rgba(60,40,0,.7))}
 body.fd:not([data-theme=dark]) .item .num{background:var(--G33)!important;color:#0b2a4d!important;-webkit-text-fill-color:#0b2a4d!important;border:0!important}
+
+/* v37mark track cards */
+body.fd:not([data-theme=dark]) .tr.t1{background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,236,160,.45))!important;border:1px solid rgba(255,201,51,.6)!important}
+body.fd:not([data-theme=dark]) .tr .n{background:rgba(255,255,255,.85)!important;color:#0b2a4d!important;border:1px solid rgba(120,165,220,.5)!important}
