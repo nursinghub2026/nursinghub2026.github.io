@@ -47,12 +47,12 @@ function setBtn(b,state){
 
 /* iOS outside the installed PWA: no push is possible. Say so instead of hiding. */
 if(ios&&!standalone){
- card('nphPushIos','<b>الإشعارات على آيفون 📱</b><br>إشعارات الموقع بتشتغل من التطبيق بس:<br>١. افتح الموقع في <b>سفاري</b><br>٢. اضغط <b>مشاركة</b> ← <b>«إضافة إلى الشاشة الرئيسية»</b><br>٣. افتح التطبيق اللي اتثبّت، سجّل دخولك، وفعّل الإشعارات منه');
+ setTimeout(boot,1500);
  return;
 }
 /* In-app browsers (WhatsApp/Telegram/Facebook): no service worker. Point to a real browser. */
 if(!supported){
- if(inApp)card('nphPushWebview','<b>الإشعارات مش بتشتغل من المتصفح المدمج ده</b><br>افتح الرابط من قائمة <b>⋮</b> في <b>كروم</b> (أندرويد) أو <b>سفاري</b> (آيفون) وبعدين فعّل الإشعارات.');
+ setTimeout(boot,1500);
  return;
 }
 
@@ -77,6 +77,7 @@ async function register(){
  var response=await fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'stuPushToken',token:a.token,pushToken:token,platform:ios?'ios':'web'})});
  var result=await response.json();if(!result.ok)throw Error(result.error||'التسجيل فشل');
  localStorage.setItem('NPH_PUSH_OWNER',a.username);
+ try{localStorage.setItem('NPH_PUSH_TOK',JSON.stringify({t:token,at:Date.now(),u:a.username}))}catch(_){}
  localStorage.removeItem(LS_ERR);
  removeCard('nphPushErr');
  logAttempt('enabled','ok');
@@ -112,13 +113,80 @@ function showError(button,e){
 }
 window.NPH_PUSH_DISABLE=async function(){try{var m=await setup();await m.deleteToken();localStorage.removeItem('NPH_PUSH_OWNER');}catch(e){throw Error('مقدرناش نوقف إشعارات الحساب على الجهاز. اتأكد من النت وجرب تاني.');}};
 
+/* ===== v3 additions: token refresh, daily banner ===== */
+function readTok(){try{return JSON.parse(localStorage.getItem('NPH_PUSH_TOK')||'null')}catch(e){return null}}
+var healing=false;
+/* Compare the device's current FCM token with the last one saved on the server. Re-register if changed,
+   if it belongs to another account, or if it was saved more than a day ago (the server drops dead tokens). */
+async function heal(done){
+ if(healing)return;healing=true;
+ try{
+  var a=auth();if(!a||!a.token||Notification.permission!=='granted')throw Error('skip');
+  var m=await setup();
+  var reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+  var token=await m.getToken({vapidKey:window.NPH_VAPID_KEY,serviceWorkerRegistration:reg});
+  var tk=readTok();
+  if(!token||!tk||tk.t!==token||tk.u!==a.username||Date.now()-tk.at>86400000){await register();logAttempt('refreshed','ok');}
+  removeBanner();
+  if(done)done(true);
+ }catch(e){
+  if(String(e&&e.message)!=='skip'){rememberError(e);logAttempt('heal-error',e&&e.message);showBanner('retry')}
+  if(done)done(false);
+ }finally{healing=false}
+}
+function snoozed(){try{return Date.now()<Number(localStorage.getItem('NPH_PUSH_BN_SNOOZE')||0)}catch(e){return false}}
+function removeBanner(){removeCard('nphPushBanner')}
+function bannerBtn(id,label,primary){
+ return '<button id="'+id+'" type="button" style="'+(primary?'flex:1;border:0;background:#d4af5a;color:#08172b;font-weight:900':'border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff')+';border-radius:14px;padding:10px 14px;font:inherit;'+(primary?'font-weight:900;':'')+'cursor:pointer">'+label+'</button>';
+}
+/* A visible banner at the top of the page. Returns every day until the device is registered. */
+function showBanner(kind){
+ if(snoozed())return;
+ var android=/Android/.test(navigator.userAgent);
+ var html,primary;
+ if(kind==='ios'){html='<b>🔔 عشان توصلك الإشعارات على آيفون</b><br>ضيف الموقع للشاشة الرئيسية: <b>مشاركة</b> ← <b>إضافة إلى الشاشة الرئيسية</b>، وافتحه من الأيقونة وفعّل الإشعارات.';primary=''}
+ else if(kind==='inapp'){html='<b>🔔 افتح الموقع في كروم عشان الإشعارات تشتغل</b><br>المتصفح اللي فاتح منه (واتساب/تليجرام/فيسبوك) مش بيدعم الإشعارات.';primary=android?bannerBtn('nphBnOpen','افتح في كروم',true):''}
+ else if(kind==='denied'){html='<b>🔔 الإشعارات مقفولة للموقع</b><br>اضغط على الأيقونة اللي جنب الرابط فوق ← <b>الأذونات</b> ← <b>الإشعارات</b> ← <b>سماح</b>، وبعدين حدّث الصفحة.';primary=''}
+ else if(kind==='retry'){html='<b>🔔 الإشعارات محتاجة تحديث على جهازك</b><br>دوس الزر عشان نجدد التفعيل (ثواني).';primary=bannerBtn('nphBnGo','جدّد التفعيل',true)}
+ else{html='<b>🔔 فعّل الإشعارات</b><br>يوصلك تنبيه أول ما تنزل محاضرة جديدة أو الإدارة ترد عليك.';primary=bannerBtn('nphBnGo','فعّل الإشعارات',true)}
+ var d=card('nphPushBanner',html+'<div style="display:flex;gap:8px;margin-top:10px">'+primary+bannerBtn('nphBnLater','لاحقًا',false)+'</div>');
+ d.style.cssText='position:fixed;top:calc(env(safe-area-inset-top,0px) + 72px);left:12px;right:12px;max-width:520px;margin:auto;z-index:2147480000;background:#0b2540;color:#fff;border:1px solid #d4af5a;border-radius:18px;padding:14px 16px;font-size:13.5px;line-height:1.9;box-shadow:0 12px 28px rgba(0,0,0,.35);direction:rtl;text-align:right';
+ var later=document.getElementById('nphBnLater');
+ if(later)later.onclick=function(){try{localStorage.setItem('NPH_PUSH_BN_SNOOZE',String(Date.now()+86400000))}catch(e){}removeBanner()};
+ var go=document.getElementById('nphBnGo');
+ if(go)go.onclick=async function(){
+  go.disabled=true;go.textContent='ثواني…';
+  var holder=document.createElement('button');
+  var ok=Notification.permission==='granted'?await new Promise(function(r){heal(r)}):await enable(holder);
+  if(ok){removeBanner();var t=document.getElementById('nphPushCtl');if(t)setBtn(t,'on')}
+  else{go.disabled=false;go.textContent='جرّب تاني'}
+ };
+ var open=document.getElementById('nphBnOpen');
+ if(open)open.onclick=function(){location.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end'};
+}
+function boot(){
+ var a=auth();if(!a||!a.token)return;
+ if(ios&&!standalone){showBanner('ios');return}
+ if(!supported){if(inApp)showBanner('inapp');return}
+ if(Notification.permission==='denied'){showBanner('denied');return}
+ if(Notification.permission==='granted'){heal();return}
+ showBanner('ask');
+}
+document.addEventListener('visibilitychange',function(){
+ if(document.visibilityState!=='visible')return;
+ var last=Number(localStorage.getItem('NPH_PUSH_CHK')||0);
+ if(Date.now()-last<6*3600*1000)return;
+ try{localStorage.setItem('NPH_PUSH_CHK',String(Date.now()))}catch(e){}
+ boot();
+});
+
 function wire(b){
  if(Notification.permission==='granted'){
   var a=auth();
   if(a&&localStorage.getItem('NPH_PUSH_OWNER')===a.username){
    setBtn(b,'on');
-   setup().catch(function(){setBtn(b,'refresh');});
    b.onclick=function(){enable(b)};
+   heal(function(ok){setBtn(b,ok?'on':'refresh')});
   }else{
    /* Auto-heal: permission was granted before but the token never saved. Retry silently, no tap needed. */
    setBtn(b,'busy');b.disabled=true;
@@ -148,6 +216,7 @@ function mount(){
 }
 /* First-visit prompt: one clear tap. Once per device; dismissible. */
 function maybePrompt(button){
+ return; /* v3: the daily top banner replaces this one-time card */
  try{if(localStorage.getItem('NPH_PUSH_PROMPT_V1'))return}catch(e){return}
  var d=card('nphPushPrompt','<b>🔔 فعّل الإشعارات</b><br>يوصلك تنبيه أول ما تنزل محاضرة جديدة، رد الإدارة على سؤالك، وتذكير بمواقيت الصلاة.<br><div style="display:flex;gap:8px;margin-top:10px"><button id="nphPushPromptYes" type="button" style="flex:1;border:0;border-radius:14px;padding:10px 14px;background:#d4af5a;color:#08172b;font:inherit;font-weight:900;cursor:pointer">فعّل دلوقتي</button><button id="nphPushPromptNo" type="button" style="border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:10px 14px;background:transparent;color:#fff;font:inherit;cursor:pointer">لاحقًا</button></div>');
  d.style.bottom='130px';
@@ -162,4 +231,6 @@ function maybePrompt(button){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 window.addEventListener('storage',mount);
+try{localStorage.setItem('NPH_PUSH_CHK',String(Date.now()))}catch(e){}
+setTimeout(boot,1500);
 })();
