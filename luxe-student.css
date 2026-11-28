@@ -721,11 +721,6 @@ body.fd:not([data-theme=dark]) .num,body.fd:not([data-theme=dark]) .item .num,bo
 body.fd:not([data-theme=dark]) #site-menu .mi i,body.fd:not([data-theme=dark]) .mi i{color:#f0b000!important;-webkit-text-fill-color:#f0b000!important}
 
 /* v39mark compact tabs + menu tiles */
-body.fd .tabs{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px!important}
-body.fd .tabs .tab{min-height:0!important;height:auto!important;padding:20px 2px 7px!important;border-radius:16px!important;display:flex!important;flex-direction:column!important;align-items:center;gap:1px;font-size:10.5px!important;line-height:1.2;position:relative}
-body.fd .tabs .tab i{font-size:17px!important;margin:0!important}
-body.fd .tabs .tab small{font-size:10px!important;opacity:.85}
-body.fd .tabs .tab em{position:absolute!important;top:4px;right:5px;min-width:16px;height:16px;line-height:16px;font-size:9.5px!important;padding:0 3px;border-radius:9px}
 body.fd:not([data-theme=dark]) #site-menu .mi,body.fd:not([data-theme=dark]) .menu-group a .mi{background:linear-gradient(150deg,#fff,#e1efff)!important;background-color:#fff!important;border:1px solid rgba(120,165,220,.55)!important}
 
 /* v40mark scrim + header chip */
@@ -741,3 +736,4 @@ html body.fd:not([data-theme=dark]) .sec-hd .pill,html body.fd:not([data-theme=d
 /* v42mark */
 html body.fd:not([data-theme=dark]) .lh .pill,html body.fd:not([data-theme=dark]) .lh .mp .pill,html body.fd[data-theme=light] .lh .pill{background:linear-gradient(150deg,#fff,#e1efff)!important;background-image:linear-gradient(150deg,#fff,#e1efff)!important;filter:none!important;box-shadow:0 4px 12px rgba(40,90,160,.18)!important;-webkit-text-fill-color:#0b2a4d!important;color:#0b2a4d!important;border:1px solid rgba(120,165,220,.6)!important}
 html body.fd:not([data-theme=dark]) .pill{filter:none!important}
+/* v43mark original 2x2 tabs restored */
