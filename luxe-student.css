@@ -656,3 +656,15 @@ body.fd[data-theme=dark] .profile-card h3 i,html[data-theme=dark] body.fd .profi
 /* v31mark */
 body.fd.theory .ph,body.fd[data-theme=dark].theory .ph,body.fd[data-theme=light].theory .ph{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important}
 body.fd.theory .ph p{max-width:100%;overflow-wrap:anywhere}
+
+/* v32mark  no camel/beige in day: sky glass + navy text, gold only as accent */
+body.fd:not([data-theme=dark]){--accent-text:#0f3a6b;--success-text:#0f3a6b;--success-surface:rgba(255,255,255,.7)}
+body.fd:not([data-theme=dark]) :is(.pill,.pill.teal,.sect .n,.sect .cnt,.sect>span,.sect b,.lc .k,.lc .num,.lc .lbl,.hd b,.lc .en,.lc b,.lc strong,.sect .pill,.sect .pill *,.profile-label,.inbox-title,.inbox-title i,.inbox-all,.inbox-body b,.inbox-item.unread .inbox-body b,.menu-heading small,.menu-group p,.menu-heading .k,.ph .k,.phero .k):not(.lh .pill):not(.ph .pill){color:#0f3a6b!important}
+body.fd:not([data-theme=dark]) :is(.pill,.pill.teal,.sect .pill,.gr .pill):not(.lh .pill):not(.ph .pill){background:rgba(255,255,255,.72)!important;border:1px solid rgba(120,165,220,.55)!important}
+body.fd:not([data-theme=dark]) :is(.inbox-item,.inbox-all,.profile-icon,.lec-extra-chip,.sts>*,.sts .st,.fc,.plp>*,.pcont){border-color:rgba(120,165,220,.5)!important}
+body.fd:not([data-theme=dark]) .inbox-panel{background:linear-gradient(165deg,rgba(255,255,255,.96),rgba(214,232,252,.96))!important;border:1px solid rgba(120,165,220,.6)!important}
+body.fd:not([data-theme=dark]) .inbox-item{background:linear-gradient(150deg,rgba(255,255,255,.88),rgba(226,240,255,.6))!important;border:1px solid rgba(120,165,220,.5)!important}
+body.fd:not([data-theme=dark]) .inbox-dot{background:#2f7fd0!important}
+body.fd:not([data-theme=dark]) .inbox-body small,body.fd:not([data-theme=dark]) .inbox-foot{color:#35506e!important}
+body.fd:not([data-theme=dark]) .inbox-push i{color:#2f7fd0!important}
+body.fd:not([data-theme=dark]) .menu-heading small,body.fd:not([data-theme=dark]) .menu-group p{color:#1d5fa8!important}
