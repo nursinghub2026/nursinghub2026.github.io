@@ -198,4 +198,4 @@ function draw(L){L=L||[];const T=L.filter(l=>l.track==="theory"),P=L.filter(l=>l
       h("div",null,h("b",null,l.titleAr||l.title),h("small",null,l.title),h("span",{class:"pill "+(th?"gold":"teal"),style:"margin-top:4px"},th?"نظري":"عملي"))))})}
 try{const c=JSON.parse(localStorage.getItem("NPH_PUB_V1")||"null");if(c)draw(c)}catch(e){}
 fetch(API).then(r=>r.json()).then(d=>{if(d.ok){draw(d.lectures);try{localStorage.setItem("NPH_PUB_V1",JSON.stringify(d.lectures))}catch(e){}}}).catch(()=>{});
-</script><script src="firebase-config.js"></script><script src="push.js" defer></script><script src="fdq-brand.js?v=r1"></script></body></html>
+</script><script src="firebase-config.js"></script><script src="push.js" defer></script><script src="fdq-brand.js?v=r2"></script></body></html>

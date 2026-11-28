@@ -98,4 +98,4 @@ async function load(){
   try{const d=await(await fetch(API)).json();if(!d.ok)throw new Error(d.error);L=d.lectures||[];try{localStorage.setItem(CK,JSON.stringify(L))}catch(e){}}catch(e){failed=true}
   loaded=true;render()}
 $("q").addEventListener("input",render);document.querySelectorAll("[data-track]").forEach(a=>{if(a.dataset.track===(new URLSearchParams(location.search).get("track")||"practical"))a.setAttribute("aria-current","page")});load();
-</script><script src="firebase-config.js"></script><script src="push.js" defer></script><script src="fdq-brand.js?v=r1"></script></body></html>
+</script><script src="firebase-config.js"></script><script src="push.js" defer></script><script src="fdq-brand.js?v=r2"></script></body></html>
