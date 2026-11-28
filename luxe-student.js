@@ -27,4 +27,4 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 /* trial header: 2 buttons each side (menu + bell | theme + profile) */
 (function(){function mv(){var l=document.querySelector('.nav-side.ns-l'),b=document.querySelector('.nav-side.ns-r .inbox-bell');var m=l&&l.querySelector('.mbtn');if(l&&b&&m&&b.parentNode!==l){m.insertAdjacentElement('afterend',b);return true}return !!(b&&b.parentNode===l)}
-if(!mv()){var n=0,t=setInterval(function(){if(mv()||++n>40)clearInterval(t)},150)}})();
+if(!mv()){var n=0,t=setInterval(function(){if(mv()||++n>40)clearInterval(t)},150)}document.addEventListener('click',function(e){var im=e.target.closest&&e.target.closest('.pv img');if(!im)return;var a=im.closest('.ib').querySelector('.acts a.btn');if(a&&a.href)window.open(a.href,'_blank','noopener')});})();
