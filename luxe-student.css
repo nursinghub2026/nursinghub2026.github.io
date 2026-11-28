@@ -731,3 +731,9 @@ body.fd:not([data-theme=dark]) #site-menu .mi,body.fd:not([data-theme=dark]) .me
 /* v40mark scrim + header chip */
 body.fd:not([data-theme=dark]) .scrim{background:rgba(150,195,240,.4)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 html body.fd[data-theme=light] .hd .pill,html body.fd:not([data-theme=dark]) .hd .pill,html body.fd:not([data-theme=dark]) section .hd .pill{background:linear-gradient(150deg,#fff,#e1efff)!important;background-image:linear-gradient(150deg,#fff,#e1efff)!important;box-shadow:0 4px 12px rgba(40,90,160,.18)!important;border:1px solid rgba(120,165,220,.6)!important;color:#0b2a4d!important;-webkit-text-fill-color:#0b2a4d!important}
+
+/* v41mark specificity */
+html body.fd:not([data-theme=dark]) .hero .btn.lg:not(.glass),html body.fd[data-theme=light] .hero .btn.lg:not(.glass){background-image:linear-gradient(135deg,#ffc42a,#ffd84d 60%,#ffcf33)!important;background-color:#ffd24a!important}
+html body.fd:not([data-theme=dark]) .hero .btn.lg:not(.glass) i{color:#0b2a4d!important}
+html body.fd:not([data-theme=dark]) .hero .hs>div,html body.fd[data-theme=light] .hero .hs>div{background-image:linear-gradient(150deg,rgba(255,255,255,.95),rgba(222,238,255,.85))!important}
+html body.fd:not([data-theme=dark]) .sec-hd .pill,html body.fd:not([data-theme=dark]) div.hd>.pill,html body.fd:not([data-theme=dark]) .hd .pill:not(.gray){background-image:linear-gradient(150deg,#fff,#e1efff)!important;background-color:#fff!important}
