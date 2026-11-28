@@ -737,3 +737,6 @@ html body.fd:not([data-theme=dark]) .sec-hd .pill,html body.fd:not([data-theme=d
 html body.fd:not([data-theme=dark]) .lh .pill,html body.fd:not([data-theme=dark]) .lh .mp .pill,html body.fd[data-theme=light] .lh .pill{background:linear-gradient(150deg,#fff,#e1efff)!important;background-image:linear-gradient(150deg,#fff,#e1efff)!important;filter:none!important;box-shadow:0 4px 12px rgba(40,90,160,.18)!important;-webkit-text-fill-color:#0b2a4d!important;color:#0b2a4d!important;border:1px solid rgba(120,165,220,.6)!important}
 html body.fd:not([data-theme=dark]) .pill{filter:none!important}
 /* v43mark original 2x2 tabs restored */
+/* v44mark lecture image full width */
+body.fd .pv{margin-top:12px}
+body.fd .pv img{width:100%!important;max-width:100%!important;height:auto!important;display:block;border-radius:14px;cursor:zoom-in}
