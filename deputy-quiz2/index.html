@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<title>اختبار تعيين نائب الوزير 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1628;--navy2:#12223d;--gold:#d4af37;--gold2:#f3d77a;--txt:#eef2f9;--red:#c0392b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:radial-gradient(1200px 600px at 50% -10%,#1b3358 0%,var(--navy) 60%);color:var(--txt);font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;overflow-x:hidden}
+img{pointer-events:none;-webkit-user-drag:none}
+.wrap{max-width:520px;margin:0 auto;min-height:100%;padding:22px 18px 40px;display:flex;flex-direction:column}
+.brand{text-align:center;letter-spacing:2px;color:var(--gold);font-weight:800;font-size:13px;margin-bottom:6px}
+h1{margin:0 0 6px;text-align:center;font-size:24px;font-weight:800;color:var(--gold2)}
+.sub{text-align:center;color:#9fb0cc;font-size:14px;margin-bottom:22px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:18px;backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.opt,.name{display:block;width:100%;text-align:right;margin:10px 0;padding:14px 16px;border-radius:14px;border:1px solid rgba(212,175,55,.35);background:rgba(10,22,40,.6);color:var(--txt);font:inherit;font-size:17px;cursor:pointer;transition:.15s}
+.opt:active,.name:active{transform:scale(.98);background:rgba(212,175,55,.18)}
+.opt.sel,.name.sel{border-color:var(--gold);background:rgba(212,175,55,.22)}
+.btn{display:block;width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;background:linear-gradient(90deg,var(--gold),var(--gold2));color:#1a1405;font:inherit;font-weight:800;font-size:18px}
+.btn:disabled{opacity:.4}
+.rules{font-size:14px;line-height:1.9;color:#cfd9ea;margin:0;padding-inline-start:18px}
+.rules b{color:var(--gold2)}
+.bar{height:6px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:#9fb0cc;margin-bottom:14px}
+.timer{color:var(--gold2);font-weight:800}
+.timer.low{color:#ff7a6b}
+.q{font-size:20px;font-weight:700;line-height:1.7;margin:4px 0 8px}
+.tag{display:inline-block;font-size:12px;color:var(--gold);border:1px solid rgba(212,175,55,.4);border-radius:20px;padding:2px 10px;margin-bottom:8px}
+.hide{display:none!important}
+.center{text-align:center;margin:auto 0}
+.big{font-size:54px;margin-bottom:6px}
+#cheat{position:fixed;inset:0;z-index:99;background:radial-gradient(800px 500px at 50% 30%,#7a1010,#2a0606);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#cheat.on{display:flex}
+#cheat .x{font-size:84px}
+#cheat h2{font-size:40px;margin:8px 0;color:#fff}
+#cheat p{color:#ffd6d0;font-size:16px;line-height:1.8;max-width:360px}
+#cheat .btn{max-width:260px;background:#fff;color:#7a1010}
+.foot{margin-top:auto;padding-top:24px;text-align:center;color:#5f7090;font-size:12px}
+@media print{body *{display:none!important}body:after{content:"انت غشاش";display:block;font-size:40px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+
+  <div id="s-name">
+    <div class="brand">FOUNDATIONS</div>
+    <h1>اختبار تعيين نائب الوزير 2</h1>
+    <div class="sub">النسخة الصارمة. اختار اسمك للبدء</div>
+    <div class="card" id="names"></div>
+    <button class="btn" id="go1" disabled>التالي</button>
+  </div>
+
+  <div id="s-rules" class="hide">
+    <div class="brand">FOUNDATIONS</div>
+    <h1>قبل ما تبدأ</h1>
+    <div class="sub">اقرأ كويس. مفيش فرصة تانية</div>
+    <div class="card">
+      <ul class="rules">
+        <li><b>15 سؤال</b>، سؤال في كل شاشة، ومفيش رجوع.</li>
+        <li>كل سؤال له <b>25 ثانية</b>. لو الوقت خلص يتحسب بدون إجابة.</li>
+        <li>النسخ، تحديد النص، الضغط المطول، الطباعة ولقطة الشاشة <b>ممنوعين</b>.</li>
+        <li>لو خرجت من الصفحة أو غيّرت التطبيق أثناء الاختبار هتتسجل.</li>
+        <li>أي محاولة غش بتظهر لك <b>"انت غشاش"</b> وبتتبلغ باسمك لصاحب الاختبار.</li>
+        <li>3 محاولات غش والاختبار بيتقفل عليك.</li>
+        <li>النتيجة مش بتظهر لك. هتوصل لصاحب الاختبار.</li>
+      </ul>
+    </div>
+    <button class="btn" id="go2">ابدأ الاختبار</button>
+  </div>
+
+  <div id="s-quiz" class="hide">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="meta"><span id="cnt"></span><span class="timer" id="tm">25</span></div>
+    <div class="card">
+      <span class="tag" id="tag"></span>
+      <div class="q" id="qt"></div>
+      <div id="opts"></div>
+    </div>
+    <button class="btn" id="next" disabled>التالي</button>
+  </div>
+
+  <div id="s-end" class="hide center">
+    <div class="big" id="endico">✅</div>
+    <h1 id="endt">تم تسجيل إجابتك</h1>
+    <div class="sub" id="endm">النتيجة هتوصل لصاحب الاختبار. تقدر تقفل الصفحة.</div>
+  </div>
+
+  <div class="foot">FOUNDATIONS</div>
+</div>
+
+<div id="cheat">
+  <div class="x">🚫</div>
+  <h2>انت غشاش</h2>
+  <p id="cheatmsg"></p>
+  <button class="btn" id="cheatok">فهمت</button>
+</div>
+
+<script>
+(function(){
+'use strict';
+var API='__API__';
+var TEST=/[?&]test=1/.test(location.search);
+var NAMES=['محمد بشير','عمر بشير','يوسف الناغية','ياسين عبد الفتاح','مؤمن العشري','إلهام الزغوي','السيد أحمد'];
+var QS=[
+ {id:'q1',t:'كرتون',q:'في مسلسل SpongeBob، ما اسم المدينة تحت البحر اللي بيعيش فيها؟',o:{a:'Bikini Bottom',b:'Atlantis',c:'Coral Bay',d:'Jellyfish Fields'}},
+ {id:'q2',t:'كرتون',q:'في Tom and Jerry، ما اسم ابن الكلب سبايك؟',o:{a:'تايك (Tyke)',b:'بوتش (Butch)',c:'سبايكي (Spikey)',d:'توت (Toots)'}},
+ {id:'q3',t:'كرتون',q:'في Dragon Ball، ما اسم غوكو الأصلي عند الساياجين؟',o:{a:'كاكاروت',b:'راديتز',c:'بارداك',d:'تورليس'}},
+ {id:'q4',t:'كرتون',q:'في Naruto، ما اسم الوحش ذو الذيول التسعة داخل ناروتو؟',o:{a:'كوراما',b:'شوكاكو',c:'ماتاتابي',d:'إيسوبو'}},
+ {id:'q5',t:'كرتون',q:'في Kung Fu Panda، ما نوع الحيوان اللي هو المعلم شيفو؟',o:{a:'باندا أحمر',b:'ثعلب',c:'راكون',d:'نمر'}},
+ {id:'q6',t:'ميمز',q:'الكلب في ميم Doge الشهير من أي فصيلة؟',o:{a:'شيبا إينو',b:'أكيتا',c:'هاسكي',d:'كورجي'}},
+ {id:'q7',t:'ميمز',q:'ميم Rickroll مبني على أغنية "Never Gonna Give You Up". من المغني؟',o:{a:'ريك أستلي',b:'ميك جاجر',c:'إلتون جون',d:'ديفيد بوي'}},
+ {id:'q8',t:'ميمز',q:'ما الاسم الحقيقي للقطة الشهيرة Grumpy Cat؟',o:{a:'Tardar Sauce',b:'Lil Bub',c:'Nyan',d:'Pusheen'}},
+ {id:'q9',t:'ميمز',q:'من هو الرسام اللي ابتكر شخصية Pepe the Frog الأصلية؟',o:{a:'مات فيوري',b:'ستيفن هيلنبرج',c:'سيث ماكفارلين',d:'جوش ويدون'}},
+ {id:'q10',t:'ميمز',q:'ميم Big Chungus هو نسخة ضخمة من أي شخصية كرتونية؟',o:{a:'Bugs Bunny',b:'Daffy Duck',c:'Porky Pig',d:'Tweety'}},
+ {id:'q11',t:'أغاني',q:'مغني أغنية Despacito لويس فونسي من أي بلد؟',o:{a:'بورتوريكو',b:'كولومبيا',c:'المكسيك',d:'كوبا'}},
+ {id:'q12',t:'أغاني',q:'في أي سنة نزلت أغنية Gangnam Style؟',o:{a:'2012',b:'2010',c:'2014',d:'2016'}},
+ {id:'q13',t:'أغاني',q:'من غنّت Waka Waka الخاصة بكأس العالم 2010؟',o:{a:'شاكيرا',b:'بيونسيه',c:'جينيفر لوبيز',d:'ريهانا'}},
+ {id:'q14',t:'أغاني',q:'من مغني أغنية Blinding Lights؟',o:{a:'ذا ويكند',b:'دريك',c:'بوست مالون',d:'برونو مارز'}},
+ {id:'q15',t:'أغاني',q:'أغنية In the End لأي فرقة؟',o:{a:'Linkin Park',b:'Imagine Dragons',c:'Green Day',d:'Metallica'}}
+];
+var SECS=25, MAXFLAGS=3;
+
+function $(i){return document.getElementById(i)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function show(id){['s-name','s-rules','s-quiz','s-end'].forEach(function(x){$(x).classList.toggle('hide',x!==id)})}
+
+var st={name:null,phase:'name',order:[],i:0,ans:{},flags:[],sel:null,left:SECS,tmr:null,aid:Date.now().toString(36)+Math.random().toString(36).slice(2,7),done:false,lastFlagAt:0,startedAt:0,paused:false};
+
+function send(obj){
+  if(TEST||!API||API.indexOf('__')===0)return;
+  obj.aid=st.aid;obj.name=st.name;obj.ts=new Date().toISOString();
+  try{fetch(API,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify(obj)})}catch(e){}
+}
+
+/* name picker */
+var chosen=null;
+NAMES.forEach(function(n){
+  var b=document.createElement('button');b.className='name';b.textContent=n;
+  b.onclick=function(){chosen=n;[].forEach.call($('names').children,function(c){c.classList.remove('sel')});b.classList.add('sel');$('go1').disabled=false};
+  $('names').appendChild(b);
+});
+$('go1').onclick=function(){
+  if(!chosen)return;
+  if(!TEST){try{if(localStorage.getItem('q2done:'+chosen)){st.name=chosen;lock('انت خلصت الاختبار قبل كده. مفيش محاولة تانية.');return}}catch(e){}}
+  st.name=chosen;st.phase='rules';show('s-rules');
+};
+$('go2').onclick=function(){
+  try{var d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d)}catch(e){}
+  st.order=shuffle(QS);st.i=0;st.phase='quiz';st.startedAt=Date.now();
+  send({type:'start'});
+  setTimeout(function(){armSize()},600);
+  show('s-quiz');render();
+};
+
+function lock(msg,ico,title){
+  st.phase='end';clearInterval(st.tmr);show('s-end');
+  $('endico').textContent=ico||'⛔';$('endt').textContent=title||'مقفول';$('endm').textContent=msg;
+}
+
+function render(){
+  var q=st.order[st.i];st.sel=null;
+  $('cnt').textContent='سؤال '+(st.i+1)+' من '+st.order.length;
+  $('bar').style.width=(st.i/st.order.length*100)+'%';
+  $('tag').textContent=q.t;$('qt').textContent=q.q;
+  var box=$('opts');box.innerHTML='';
+  shuffle(Object.keys(q.o)).forEach(function(k){
+    var b=document.createElement('button');b.className='opt';b.textContent=q.o[k];
+    b.onclick=function(){st.sel=k;[].forEach.call(box.children,function(c){c.classList.remove('sel')});b.classList.add('sel');$('next').disabled=false};
+    box.appendChild(b);
+  });
+  $('next').disabled=true;$('next').textContent=(st.i===st.order.length-1)?'إنهاء':'التالي';
+  startTimer();
+}
+function startTimer(){
+  clearInterval(st.tmr);st.left=SECS;tick();
+  st.tmr=setInterval(function(){
+    if(st.paused)return;
+    st.left--;tick();if(st.left<=0)advance(true);
+  },1000);
+}
+function tick(){var e=$('tm');e.textContent=st.left+' ث';e.classList.toggle('low',st.left<=8)}
+function advance(timeout){
+  if(st.phase!=='quiz')return;
+  var q=st.order[st.i];st.ans[q.id]=timeout&&!st.sel?null:st.sel;
+  st.i++;
+  if(st.i>=st.order.length)finish('completed');else render();
+}
+$('next').onclick=function(){if(st.sel)advance(false)};
+
+function finish(status){
+  if(st.done)return;st.done=true;clearInterval(st.tmr);st.phase='end';
+  send({type:'finish',status:status,answers:st.ans,flags:st.flags.length,seconds:Math.round((Date.now()-st.startedAt)/1000)});
+  if(!TEST){try{localStorage.setItem('q2done:'+st.name,'1')}catch(e){}}
+  try{(document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document)}catch(e){}
+  show('s-end');
+  if(status==='terminated'){$('endico').textContent='⛔';$('endt').textContent='الاختبار اتقفل';$('endm').textContent='انت غشاش. وده اتبلغ لصاحب الاختبار.'}
+}
+
+/* ---------- anti-cheat ---------- */
+function flag(kind,detail){
+  if(st.phase!=='quiz'&&st.phase!=='rules')return;
+  var now=Date.now();
+  if(now-st.lastFlagAt<1200)return;           /* one real event often fires several handlers */
+  st.lastFlagAt=now;
+  if(st.phase==='quiz'){
+    st.flags.push(kind);
+    send({type:'flag',flag:kind,detail:detail||'',q:(st.order[st.i]||{}).id||'',n:st.flags.length});
+    st.paused=true;
+    $('cheatmsg').textContent='اتسجلت محاولة غش ('+st.flags.length+' من '+MAXFLAGS+'). تم إبلاغ صاحب الاختبار باسمك: '+st.name;
+    $('cheat').classList.add('on');
+    if(st.flags.length>=MAXFLAGS){$('cheatok').textContent='خروج';$('cheatok').onclick=function(){$('cheat').classList.remove('on');finish('terminated')}}
+  }
+}
+$('cheatok').onclick=function(){$('cheat').classList.remove('on');st.paused=false;st.lastFlagAt=Date.now()};
+
+function block(e){try{e.preventDefault();e.stopPropagation()}catch(x){};return false}
+['copy','cut','dragstart','selectstart'].forEach(function(ev){
+  document.addEventListener(ev,function(e){block(e);if(ev==='copy'||ev==='cut')flag('محاولة نسخ',ev);if(ev==='dragstart')flag('محاولة سحب',ev)},true);
+});
+document.addEventListener('contextmenu',function(e){block(e);flag('كليك يمين / ضغط مطوّل','contextmenu')},true);
+document.addEventListener('paste',block,true);
+
+/* long press on touch (selection handles) */
+var lp=null;
+document.addEventListener('touchstart',function(e){
+  if(e.touches.length>1){flag('لمس بأكتر من صباع','multi-touch '+e.touches.length);return}
+  clearTimeout(lp);lp=setTimeout(function(){flag('ضغط مطوّل','long-press 600ms')},600);
+},{passive:true,capture:true});
+['touchend','touchmove','touchcancel'].forEach(function(ev){document.addEventListener(ev,function(){clearTimeout(lp)},{passive:true,capture:true})});
+
+document.addEventListener('keydown',function(e){
+  var k=(e.key||'').toLowerCase(),c=e.ctrlKey||e.metaKey,s=e.shiftKey,why=null;
+  if(e.key==='PrintScreen'||e.code==='PrintScreen'||k==='printscreen')why='PrintScreen';
+  else if(c&&s&&k==='s')why='Ctrl+Shift+S';
+  else if(c&&k==='p')why='Ctrl+P';
+  else if(e.metaKey&&s&&(k==='3'||k==='4'||k==='5'||k==='s'))why='Cmd+Shift+'+k;
+  else if(c&&(k==='c'||k==='x'||k==='a'||k==='s'||k==='u'))why='Ctrl+'+k.toUpperCase();
+  else if(k==='f12'||(c&&s&&(k==='i'||k==='j'||k==='c')))why='DevTools shortcut';
+  else if(e.key==='Meta'&&false)why=null;
+  if(why){block(e);flag('اختصار ممنوع',why)}
+},true);
+document.addEventListener('keyup',function(e){if(e.key==='PrintScreen'||e.code==='PrintScreen'){try{navigator.clipboard&&navigator.clipboard.writeText('')}catch(x){}flag('PrintScreen','PrintScreen keyup')}},true);
+window.addEventListener('beforeprint',function(){flag('محاولة طباعة','beforeprint')});
+
+/* leaving the page / switching apps */
+document.addEventListener('visibilitychange',function(){if(document.hidden)flag('خرج من الصفحة','tab hidden / app switched')});
+window.addEventListener('blur',function(){setTimeout(function(){if(!document.hidden&&!document.hasFocus())flag('الصفحة فقدت التركيز','window blur')},250)});
+window.addEventListener('pagehide',function(){if(st.phase==='quiz'&&!st.done){send({type:'flag',flag:'قفل/غادر الصفحة',detail:'pagehide',q:(st.order[st.i]||{}).id||'',n:st.flags.length+1})}});
+
+/* devtools-ish / split screen resize jumps */
+var base=null;
+function armSize(){base={w:innerWidth,h:innerHeight,gw:outerWidth-innerWidth,gh:outerHeight-innerHeight}}
+window.addEventListener('resize',function(){
+  if(st.phase!=='quiz'||!base)return;
+  var dw=Math.abs(innerWidth-base.w),dh=Math.abs(innerHeight-base.h);
+  var big=dw>140||dh>260;
+  var gapJump=(outerWidth-innerWidth-base.gw>160)||(outerHeight-innerHeight-base.gh>200);
+  if(big||gapJump){flag('تغيير مفاجئ في حجم الشاشة','dw='+dw+' dh='+dh);armSize()}
+  else if(dw<60&&dh<120){}
+});
+
+/* clipboard residue + blank on hide */
+document.addEventListener('fullscreenchange',function(){});
+if(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia){
+  try{var o=navigator.mediaDevices.getDisplayMedia.bind(navigator.mediaDevices);navigator.mediaDevices.getDisplayMedia=function(){flag('محاولة تسجيل الشاشة','getDisplayMedia');return Promise.reject(new DOMException('blocked','NotAllowedError'))}}catch(e){}
+}
+window.__q2test=function(k){flag(k||'اختبار','manual')};
+})();
+</script>
+</body>
+</html>
