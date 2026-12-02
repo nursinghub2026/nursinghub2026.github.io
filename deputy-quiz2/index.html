@@ -137,14 +137,20 @@ function send(obj){
 }
 
 /* name picker */
+var RETRY_NAME='يوسف الناغية',RETRY_TOKEN='k1h_B6GkHunm';
+var rm=location.search.match(/[?&]retry=([^&]+)/);
+var RETRY_OK=false;try{RETRY_OK=!!(rm&&rm[1]===RETRY_TOKEN&&!localStorage.getItem('q2retryused:'+RETRY_TOKEN))}catch(e){}
 var chosen=null;
 NAMES.forEach(function(n){
   var b=document.createElement('button');b.className='name';b.textContent=n;
-  b.onclick=function(){chosen=n;[].forEach.call($('names').children,function(c){c.classList.remove('sel')});b.classList.add('sel');$('go1').disabled=false};
+  if(RETRY_OK&&n!==RETRY_NAME){b.disabled=true;b.style.opacity='.3'}
+  b.onclick=function(){if(b.disabled)return;chosen=n;[].forEach.call($('names').children,function(c){c.classList.remove('sel')});b.classList.add('sel');$('go1').disabled=false};
   $('names').appendChild(b);
 });
+if(RETRY_OK){var bs=$('names').children;for(var z=0;z<bs.length;z++)if(bs[z].textContent===RETRY_NAME)bs[z].click()}
 $('go1').onclick=function(){
   if(!chosen)return;
+  if(RETRY_OK&&chosen===RETRY_NAME){try{localStorage.removeItem('q2done:'+chosen);localStorage.setItem('q2retryused:'+RETRY_TOKEN,'1');RETRY_OK=false}catch(e){}}
   if(!TEST){try{if(localStorage.getItem('q2done:'+chosen)){st.name=chosen;lock('انت خلصت الاختبار قبل كده. مفيش محاولة تانية.');return}}catch(e){}}
   st.name=chosen;st.phase='rules';show('s-rules');
 };
