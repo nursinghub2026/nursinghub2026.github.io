@@ -137,9 +137,10 @@ function send(obj){
 }
 
 /* name picker */
-var RETRY_NAME='يوسف الناغية',RETRY_TOKEN='k1h_B6GkHunm';
+var RETRY_MAP={'k1h_B6GkHunm':'يوسف الناغية','ZNZWDqd-ryK7':'محمد بشير'};
 var rm=location.search.match(/[?&]retry=([^&]+)/);
-var RETRY_OK=false;try{RETRY_OK=!!(rm&&rm[1]===RETRY_TOKEN&&!localStorage.getItem('q2retryused:'+RETRY_TOKEN))}catch(e){}
+var RETRY_TOKEN=rm?rm[1]:'',RETRY_NAME=RETRY_MAP[RETRY_TOKEN]||'';
+var RETRY_OK=false;try{RETRY_OK=!!(RETRY_NAME&&!localStorage.getItem('q2retryused:'+RETRY_TOKEN))}catch(e){}
 var chosen=null;
 NAMES.forEach(function(n){
   var b=document.createElement('button');b.className='name';b.textContent=n;
