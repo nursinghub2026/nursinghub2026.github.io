@@ -1,8 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri+Quran&family=Amiri:wght@400;700&family=Cinzel:wght@600;700;900&display=swap"><style id="fd-hide">html:not(.fd-on) body{opacity:0}
-.newchip{position:absolute;top:12px;left:14px;z-index:2;background:linear-gradient(135deg,#e8a010,#f7c948);color:#3a2503;font-size:11px;font-weight:900;border-radius:999px;padding:4px 11px;box-shadow:0 4px 12px rgba(232,160,16,.45)}
-.nph-toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(18px);background:#0d2238;color:#fff;font-weight:800;font-size:14px;font-family:inherit;border-radius:999px;padding:12px 22px;box-shadow:0 10px 30px rgba(13,34,56,.4);border:1px solid rgba(232,160,16,.55);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;z-index:9999}
-.nph-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-</style><script>setTimeout(function(){document.documentElement.classList.add("fd-on")},3000)</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lectures | FOUNDATIONS</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri+Quran&family=Amiri:wght@400;700&family=Cinzel:wght@600;700;900&display=swap"><style id="fd-hide">html:not(.fd-on) body{opacity:0}</style><script>setTimeout(function(){document.documentElement.classList.add("fd-on")},3000)</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lectures | FOUNDATIONS</title>
 <meta name="description" content="منصة مذاكرة لطلبة التمريض: شرح وملخصات وشيك ليست وكويزات لكل محاضرة، نظري وعملي.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FOUNDATIONS">
@@ -60,18 +56,11 @@ a.lec-extra-chip:hover{border-color:var(--ac)}
 <script src="progress.js"></script><script src="auth.js"></script>
 <script src="lecture-extra-counts.js"></script>
 <script>
-const CK="NPH_PUB_V1",NEWCK="NPH_NEW_V1",ICONS=["fa-book-medical","fa-user-nurse","fa-heart-pulse","fa-droplet","fa-stethoscope","fa-syringe","fa-hand-holding-medical","fa-notes-medical"];
+const CK="NPH_PUB_V1",ICONS=["fa-book-medical","fa-user-nurse","fa-heart-pulse","fa-droplet","fa-stethoscope","fa-syringe","fa-hand-holding-medical","fa-notes-medical"];
 const th=new URLSearchParams(location.search).get("track")==="theory",TRACK=th?"theory":"practical";
 const tk=l=>l.track==="theory"?"theory":"practical";
 const $=i=>document.getElementById(i);
 let L=[],loaded=false,failed=false;
-let newIds=[];try{newIds=JSON.parse(localStorage.getItem(NEWCK)||"[]")}catch(e){}
-let toastTimer=null;
-function toast(msg){
-  let t=document.querySelector(".nph-toast");
-  if(!t){t=h("div",{class:"nph-toast",role:"status"});document.body.appendChild(t)}
-  t.textContent=msg;requestAnimationFrame(()=>t.classList.add("show"));
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),4200)}
 if(th)document.body.classList.add("theory");
 $("pk").append(ic(th?"fa-book-open":"fa-hand-holding-medical")," "+(th?"THEORY":"PRACTICAL"));
 $("pt").textContent=th?"المحاضرات النظرية":"المحاضرات العملية";
@@ -89,7 +78,7 @@ function render(){
     const p=authed?NPH.lectureProgress(l):{done:0,total:0,pct:0};
     const extra=th?h("div",{class:"lec-extras","aria-label":"إضافات المحاضرة"}):null;
     g.appendChild(h("div",{class:"lc rv"},
-      h("div",{class:"band"},(newIds.includes(String(l.id))?h("span",{class:"newchip"},"جديد"):null),(p.total&&p.pct===100)?h("span",{class:"pdonechip"},ic("fa-check")," خلصتها"):null,h("div",{class:"no"},String(i+1).padStart(2,"0")),h("div",{class:"ico"},ic(ICONS[i%ICONS.length]))),
+      h("div",{class:"band"},(p.total&&p.pct===100)?h("span",{class:"pdonechip"},ic("fa-check")," خلصتها"):null,h("div",{class:"no"},String(i+1).padStart(2,"0")),h("div",{class:"ico"},ic(ICONS[i%ICONS.length]))),
       h("div",{class:"bd"},
         h("div",{class:"en"},"LECTURE "+String(i+1).padStart(2,"0")),
         h("h3",null,l.titleAr||l.title),l.titleAr?h("div",{class:"t2"},l.title):null,
@@ -98,58 +87,15 @@ function render(){
         h("div",{class:"sts"},LAB.map(x=>h("div",null,h("b",null,String(c(x[0]))),h("small",null,x[1])))),
         extra,
         p.total?h("div",{class:"pmini"},h("div",{class:"pbar sm"},h("i",{style:"width:"+p.pct+"%"})),h("span",{class:"ppct"},p.pct+"%")):null,
-        h("a",{class:"btn",href:"Lecture.html?id="+encodeURIComponent(l.id),onclick:()=>{newIds=newIds.filter(x=>x!==String(l.id));try{localStorage.setItem(NEWCK,JSON.stringify(newIds))}catch(e){}}},"افتح المحاضرة ",ic("fa-arrow-left")))));if(extra)NPHExtraCounts.mount(extra,l.id)});
+        h("a",{class:"btn",href:"Lecture.html?id="+encodeURIComponent(l.id)},"افتح المحاضرة ",ic("fa-arrow-left")))));if(extra)NPHExtraCounts.mount(extra,l.id)});
   $("cnt").textContent=n+" محاضرة";
   const m=$("msg");
   if(!loaded){return}
   if(n){m.classList.add("hidden");return}
   m.classList.remove("hidden");m.textContent=failed&&!L.length?"مقدرناش نحمّل المحاضرات. اتأكد من النت وجرّب تاني.":(mine.length?"مفيش نتايج مطابقة للبحث.":"مفيش محاضرات منشورة دلوقتي.")}
 async function load(){
-  let hadCache=false,prevIds=[];
-  try{const c=JSON.parse(localStorage.getItem(CK)||"null");if(c){hadCache=true;prevIds=c.map(l=>String(l.id));L=c;loaded=true;render()}}catch(e){}
-  try{
-    const d=await(await fetch(API)).json();if(!d.ok)throw new Error(d.error);
-    const fresh=d.lectures||[];
-    if(hadCache){
-      const added=fresh.filter(l=>!prevIds.includes(String(l.id))).map(l=>String(l.id));
-      if(added.length){
-        newIds=[...new Set([...newIds,...added])];
-        try{localStorage.setItem(NEWCK,JSON.stringify(newIds))}catch(e){}
-        toast(added.length===1?"نزلت محاضرة جديدة ✨":"نزلت "+added.length+" محاضرات جديدة ✨")}}
-    L=fresh;try{localStorage.setItem(CK,JSON.stringify(L))}catch(e){}
-  }catch(e){failed=true}
+  try{const c=JSON.parse(localStorage.getItem(CK)||"null");if(c){L=c;loaded=true;render()}}catch(e){}
+  try{const d=await(await fetch(API)).json();if(!d.ok)throw new Error(d.error);L=d.lectures||[];try{localStorage.setItem(CK,JSON.stringify(L))}catch(e){}}catch(e){failed=true}
   loaded=true;render()}
-/* staged: extras chips paint from cache instantly, refresh in background */
-const XCK="NPH_EXTRA_V1",XKINDS=[["audio","فويس","fa-headphones"],["video","فيديو","fa-circle-play"],["flashcard","فلاش كارد","fa-clone"]];
-const xorig=NPHExtraCounts.mount,xinflight=new Map();
-let xcache={};try{xcache=JSON.parse(localStorage.getItem(XCK)||"{}")}catch(e){}
-function xtile(id,kind,label,icon,count){
-  const available=typeof count==="number"&&count>0;
-  return h(available?"a":"div",{class:"lec-extra-chip"+(count===0?" is-empty":""),href:available?"Lecture.html?id="+encodeURIComponent(id)+"&tab="+kind:null,"aria-label":label+": "+(count===null?"جاري التحميل":count)},h("b",null,count===null?"…":String(count)),h("small",null,ic(icon)," "+label))}
-function xpaint(root,id,c){
-  root.setAttribute("aria-busy","false");
-  root.replaceChildren(...XKINDS.map(([k,label,icon])=>xtile(id,k,label,icon,c?c[k]:null)))}
-async function xrefresh(id){
-  if(xinflight.has(id))return xinflight.get(id);
-  const p=(async()=>{try{
-    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
-    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"theoryExtrasList",lectureId:id}),signal:controller.signal});
-    clearTimeout(timer);if(!r.ok)throw Error("network");
-    const d=await r.json();if(!d.ok||d.version!==1||!Array.isArray(d.items))throw Error("invalid");
-    const counts={audio:0,video:0,flashcard:0,ts:Date.now()};
-    d.items.forEach(x=>{if(x&&!x.hidden&&Object.prototype.hasOwnProperty.call(counts,x.kind))counts[x.kind]++});
-    xcache[id]=counts;try{localStorage.setItem(XCK,JSON.stringify(xcache))}catch(e){}
-  }catch(e){}finally{xinflight.delete(id)}})();
-  xinflight.set(id,p);return p}
-NPHExtraCounts.mount=function(root,id){
-  const c=xcache[id],fresh=c&&c.ts&&Date.now()-c.ts<6*3600e3;
-  if(c)xpaint(root,id,c);
-  else{root.setAttribute("aria-busy","true");root.replaceChildren(...XKINDS.map(([k,label,icon])=>xtile(id,k,label,icon,null)))}
-  if(fresh)return;
-  xrefresh(id).then(()=>{
-    if(!document.contains(root))return;
-    const nc=xcache[id];
-    if(nc)xpaint(root,id,nc);
-    else if(!c)xorig(root,id)})};
 $("q").addEventListener("input",render);document.querySelectorAll("[data-track]").forEach(a=>{if(a.dataset.track===(new URLSearchParams(location.search).get("track")||"practical"))a.setAttribute("aria-current","page")});load();
 </script><script src="firebase-config.js"></script><script src="push.js" defer></script><script src="fdq-live.js?v=1"></script></body></html>
