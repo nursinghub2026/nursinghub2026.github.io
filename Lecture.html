@@ -67,6 +67,17 @@ function chromeLink(u){const ua=navigator.userAgent;const inC=/Chrome\//.test(ua
   if(/Android/i.test(ua))return"intent://"+u.replace(/^https?:\/\//,"")+"#Intent;scheme="+(u.indexOf("https")===0?"https":"http")+";package=com.android.chrome;end";
   if(/iPhone|iPad|iPod/i.test(ua))return u.replace(/^https:/,"googlechromes:").replace(/^http:/,"googlechrome:");return null}
 const authed=()=>window.NPHAuth&&NPHAuth.isLoggedIn();
+const CKV={"0cdf7ab0-118c-4e9a-917f-709d54f3b492":[["فيديو شرح: غسيل الأيدي الروتيني","1Lm9iZdSIcLkvHr5cAFOZPO6iHaEpNR-4"]],
+"08c557e8-960a-47e6-a297-e02d08a267b0":[["فيديو شرح: غسيل الأيدي الجراحي","1v_g-5KxpK4_pV68T46WPvRaHsXInwiRi"]],
+"1e423cf0-84e5-4937-9559-f5a21ec10758":[["فيديو شرح: لبس وخلع الجوانتي المعقم","1U21zFfkj9gb3ulNK7Ryu6bmacT2IJYyr"]],
+"cc60e829-7996-47e4-9062-a699bca271c4":[["فيديو شرح: لبس وخلع الـ PPE","1EMPY9aOc0TBu8dHOgletvYpUfSXYxT6t"]],
+"29a9dd21-8036-40d0-9111-36822abac293":[["فيديو شرح: سحب الدواء من الفيال والأمبولة","15FGgtghkn5FyjM_w5QgkIv_dWdvsgzY9"]],
+"9be23d35-ed63-4b26-b595-1e09f39a5deb":[["فيديو شرح: الحقن داخل الجلد (Intradermal)","1xtQb7mOxVc2Ofh4cN0kbGKu5P18mEj-f"],["فيديو شرح: الحقن تحت الجلد (Subcutaneous)","1GGHvB9oYekWNSAxSgi0vORP6nhZh8X_x"]],
+"1378a0b3-e9e7-4198-8831-44e30f3055b6":[["فيديو شرح: الحقن العضلي (IM)","1wCEwN9VF9JHamnxc4AXpkp_sX5RvWzrg"]],
+"8ee93e58-dd5e-4373-aa27-fb14cc60644f":[["فيديو شرح: قياس درجة الحرارة","1Rq8_YvLZz4t45X5Nha0P9scCqxS0_Qsq"]],
+"0d4e5aae-95e1-426b-a6e2-65d27dd04b92":[["فيديو شرح: قياس النبض","1Fhr0YokLab1Jbt1dor5xy9MEp9uqorDS"]],
+"c54adc4b-4a97-48d8-a1b4-7c1c14efccc2":[["فيديو شرح: قياس التنفس","10LyI59QqkMn1iGnrnjMXe9QjCl9smcHA"]],
+"e9f9656a-3a87-4fa8-b493-807125ca9181":[["فيديو شرح: قياس ضغط الدم","1Z-uipMbmuvSO4wSxm7x6KcXANEa1y-Sb"]]};
 function itemCard(it,i){
   const b=h("div",{class:"ib"});
   const head=h("div",{class:"ihead"},h("h3",null,it.title));
@@ -77,6 +88,9 @@ function itemCard(it,i){
   }
   b.appendChild(head);
   if(it.description)b.appendChild(h("p",null,it.description));
+  (CKV[it.id]||[]).forEach(v=>{b.appendChild(h("div",{class:"fc"},h("div",{class:"fi"},ic("fa-file-video")),h("div",null,h("b",null,v[0]),h("small",null,"شرح بالعربي + الكلمات الإنجليزي"))));
+    b.appendChild(h("div",{class:"pv",style:"position:relative;padding-top:56.25%;margin:10px 0"},h("iframe",{src:"https://drive.google.com/file/d/"+v[1]+"/preview",allow:"autoplay; fullscreen",allowfullscreen:"true",loading:"lazy",title:v[0],style:"position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px;background:#000"})));
+    b.appendChild(h("div",{class:"acts"},h("a",{class:"btn",href:"https://drive.google.com/file/d/"+v[1]+"/view",target:"_blank",rel:"noopener"},ic("fa-eye")," افتح الفيديو"),h("a",{class:"btn ghost",href:"https://drive.google.com/uc?export=download&id="+v[1],target:"_blank",rel:"noopener"},ic("fa-download")," نزّل الفيديو")))});
   if(it.file){
     b.appendChild(h("div",{class:"fc"},h("div",{class:"fi"},ic(fic(it.file.name))),h("div",null,h("b",null,it.file.name),h("small",null,size(it.file.size)))));
     if(["jpg","jpeg","png","webp"].includes(ext(it.file.name)))b.appendChild(h("div",{class:"pv"},h("img",{src:"https://drive.google.com/thumbnail?id="+it.file.id+"&sz=w1200",alt:it.title,loading:"lazy"})));
