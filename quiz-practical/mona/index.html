@@ -261,7 +261,7 @@ function noteStart(){
   const monaN=p.filter(q=>q.sec==="mona").length;
   if(monaN) parts.push(`أسئلة د. منى <b>${monaN}</b>`);
   $("startNote").innerHTML=`${parts.join(" · ")}.<br>المجموع <b>${p.length}</b> سؤال، منهم <b>${scored(p)}</b> بتتحسب في الدرجة`+
-    (p.some(q=>q.type==="essay")?` و <b>${p.filter(q=>q.type==="essay").length}</b> سؤال كتابة بيتعرض إجابته النموذجية في التصحيح.`:".");
+    (p.some(q=>q.type==="essay")?` و <b>${p.filter(q=>q.type==="essay").length}</b> أسئلة كتابة بتتعرض إجابتها النموذجية في التصحيح.`:".");
   $("go").textContent=`ابدأ (${p.length} سؤال)`;
 }
 
