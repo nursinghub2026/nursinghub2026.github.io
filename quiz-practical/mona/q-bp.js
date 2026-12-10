@@ -100,7 +100,7 @@ en:"The AHA recommends the fifth Korotkoff sound as the diastolic pressure in ad
 q:"In an adult, the fourth Korotkoff sound is heard at 80 mm Hg and the fifth at 68 mm Hg. How should the nurse record the reading when the systolic is 130?",
 qa:"في بالغ، كوروتكوف الرابع عند 80 والخامس عند 68، والانقباضي 130. الممرضة تسجل القراءة إزاي؟",
 o:["130/68 only, ignoring the fourth sound","130/80 only, ignoring the fifth sound","130/74, the average of the two readings","130/80/68, recording all three pressures"],
-a:0,
+a:3,
 ex:{ar:"لما الرابع والخامس يبقوا بينهم 10 مم زئبق أو أكتر، تُسجل الثلاث قراءات بالشكل 130/80/68، والخامس هو الرقم الأخير.",
 en:"If the fourth and fifth Korotkoff sounds are 10 mm Hg or more apart, all three readings are noted, written as systolic/fourth/fifth, for example 130/80/68."}},
 
