@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07132a">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="كويز عملي - د. منى عبد الرحمن - العلامات الحيوية: النبض والتنفس وضغط الدم والحرارة - أساسيات التمريض 1 عملي">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1120'/%3E%3Cpath d='M12 55h15l8-20 12 40 10-28 8 8h23' fill='none' stroke='%23e8c86a' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>كويز العملي — د. منى عبد الرحمن</title>
+<style>
+:root{
+  --bg0:#050e1e; --bg1:#08182f; --bg2:#061226;
+  --card:rgba(255,255,255,.055); --card2:rgba(255,255,255,.09);
+  --gold:#e8c86a; --gold2:#c9a227; --gold-soft:rgba(232,200,106,.16);
+  --line:rgba(232,200,106,.22);
+  --ink:#eef3fb; --ink2:#cfdcf0; --ink-dim:#a9b8cf;
+  --opt:rgba(255,255,255,.045); --opt-line:rgba(255,255,255,.11);
+  --ok:#4fd6a4; --bad:#ff7b8a;
+  --radius:20px;
+  --shadow:0 18px 45px rgba(0,0,0,.38);
+}
+html[data-theme="day"]{
+  --bg0:#f6f7fb; --bg1:#eef2f9; --bg2:#e8eef8;
+  --card:rgba(255,255,255,.85); --card2:#ffffff;
+  --gold:#9a7314; --gold2:#7d5c0a; --gold-soft:rgba(154,115,20,.12);
+  --line:rgba(154,115,20,.28);
+  --ink:#12203a; --ink2:#25364f; --ink-dim:#5b6b82;
+  --opt:rgba(18,32,58,.035); --opt-line:rgba(18,32,58,.14);
+  --ok:#0f8f68; --bad:#c2384a;
+  --shadow:0 14px 34px rgba(18,32,58,.12);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 700px at 85% -10%, rgba(232,200,106,.13), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(70,130,220,.18), transparent 60%),
+    linear-gradient(170deg, var(--bg0) 0%, var(--bg1) 45%, var(--bg2) 100%);
+  background-attachment:scroll;
+  padding:16px 13px 36px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+html[data-theme="day"] body{
+  background:
+    radial-gradient(1000px 600px at 85% -10%, rgba(154,115,20,.10), transparent 60%),
+    linear-gradient(170deg, var(--bg0), var(--bg1) 60%, var(--bg2));
+}
+.wrap{max-width:640px;margin:0 auto}
+.card{
+  background:linear-gradient(160deg, var(--card2), var(--card));
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  backdrop-filter:blur(16px) saturate(130%);
+  -webkit-backdrop-filter:blur(16px) saturate(130%);
+  box-shadow:var(--shadow);
+  padding:18px 16px;margin-bottom:14px;
+}
+.brand{text-align:center;margin:6px 0 16px;position:relative}
+.brand .kicker{font-size:11.5px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+.brand h1{margin:7px 0 5px;font-size:23px;font-weight:800;letter-spacing:-.2px;
+  background:linear-gradient(95deg,#fff6dc,var(--gold) 45%,var(--gold2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="day"] .brand h1{background:none;-webkit-text-fill-color:initial;color:var(--gold)}
+.brand p{margin:0;color:var(--ink-dim);font-size:13px}
+.theme{position:absolute;top:-4px;left:0;border:1px solid var(--line);background:var(--card);
+  color:var(--ink-dim);border-radius:99px;padding:6px 11px;font:inherit;font-size:12px;font-weight:700}
+.intro{font-size:14.5px;color:var(--ink2);margin:0 0 4px}
+.intro b{color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{
+  flex:1 1 30%;min-height:64px;padding:9px 10px;border-radius:15px;
+  background:var(--opt);border:1px solid var(--opt-line);color:var(--ink-dim);
+  font:inherit;font-size:13px;font-weight:700;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:3px;cursor:pointer;transition:.16s
+}
+.chip small{font-size:11px;opacity:.8;font-weight:500}
+.chip.on{background:linear-gradient(160deg,rgba(232,200,106,.26),rgba(232,200,106,.09));
+  border-color:rgba(232,200,106,.6);color:var(--ink);box-shadow:0 8px 20px rgba(232,200,106,.15)}
+html[data-theme="day"] .chip.on{color:#3d2c02}
+.btn{
+  width:100%;min-height:54px;border:0;border-radius:16px;font:inherit;font-size:17px;font-weight:800;
+  background:linear-gradient(160deg,#f4dc9a,var(--gold) 40%,var(--gold2));color:#22190a;
+  box-shadow:0 14px 30px rgba(232,200,106,.22);cursor:pointer;transition:.16s;margin-top:14px
+}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--opt);color:var(--ink);border:1px solid var(--opt-line);box-shadow:none}
+.btn[disabled]{opacity:.45;box-shadow:none}
+.note{font-size:12.5px;color:var(--ink-dim);margin:12px 0 0;padding:11px 12px;border-radius:13px;
+  background:var(--opt);border:1px dashed var(--opt-line)}
+.note b{color:var(--gold)}
+.progress{height:7px;border-radius:99px;background:rgba(125,140,170,.22);overflow:hidden;margin-bottom:10px}
+.progress>i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .3s}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink-dim);margin-bottom:9px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 12px}
+.tag{font-size:11.5px;padding:5px 10px;border-radius:99px;font-weight:700;
+  background:var(--gold-soft);color:var(--gold);border:1px solid var(--line)}
+.tag.grey{background:var(--opt);color:var(--ink-dim);border-color:var(--opt-line)}
+.q-en{direction:ltr;text-align:left;font-size:16px;font-weight:700;color:var(--ink);margin:2px 0 10px;line-height:1.55}
+.q-ar{font-size:14px;color:var(--ink2);margin:0 0 4px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.opt{display:flex;gap:11px;align-items:flex-start;text-align:right;padding:13px;border-radius:15px;
+  cursor:pointer;font:inherit;background:var(--opt);border:1px solid var(--opt-line);color:var(--ink);
+  transition:.16s;min-height:56px;width:100%}
+.opt .mark{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;
+  font-weight:800;background:rgba(125,140,170,.18);border:1px solid var(--opt-line);color:var(--ink-dim);margin-top:2px}
+.opt .txt{flex:1;direction:ltr;text-align:left;font-size:14px;font-weight:600;color:var(--ink2);line-height:1.5}
+.opt.sel{background:linear-gradient(160deg,rgba(232,200,106,.24),rgba(232,200,106,.07));
+  border-color:rgba(232,200,106,.7);box-shadow:0 8px 22px rgba(232,200,106,.13)}
+.opt.sel .mark{background:var(--gold);color:#20180a;border-color:var(--gold)}
+.opt.ok{border-color:rgba(79,214,164,.65);background:rgba(79,214,164,.12)}
+.opt.ok .mark{background:var(--ok);color:#04241a;border-color:var(--ok)}
+.opt.bad{border-color:rgba(255,123,138,.6);background:rgba(255,123,138,.11)}
+.opt.bad .mark{background:var(--bad);color:#2b0409;border-color:var(--bad)}
+.nav{display:flex;gap:9px;margin-top:18px}
+.nav .btn{margin-top:0}
+.nav .btn.ghost{flex:0 0 34%}
+.ring{width:150px;height:150px;border-radius:50%;margin:6px auto 14px;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 50%, rgba(8,20,38,.92) 58%, transparent 59%),
+    conic-gradient(var(--gold) var(--p,0%), rgba(125,140,170,.22) 0);
+  border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.28)}
+html[data-theme="day"] .ring{background:radial-gradient(circle at 50% 50%, #fff 58%, transparent 59%),
+    conic-gradient(var(--gold) var(--p,0%), rgba(125,140,170,.22) 0)}
+.ring b{font-size:34px;font-weight:800;display:block;line-height:1.1;
+  background:linear-gradient(95deg,#fff6dc,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="day"] .ring b{background:none;-webkit-text-fill-color:initial;color:var(--gold)}
+.ring span{font-size:12px;color:var(--ink-dim)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 14px}
+.stat{padding:10px 6px;border-radius:13px;text-align:center;background:var(--opt);border:1px solid var(--opt-line)}
+.stat b{display:block;font-size:19px;font-weight:800}
+.stat span{font-size:11px;color:var(--ink-dim)}
+.stat.ok b{color:var(--ok)} .stat.bad b{color:var(--bad)} .stat.na b{color:var(--gold)}
+h2.sec{font-size:16px;margin:18px 0 10px;color:var(--gold);font-weight:800}
+.topics{display:flex;flex-direction:column;gap:9px}
+.topic{background:var(--opt);border:1px solid var(--opt-line);border-radius:14px;padding:11px 12px}
+.topic .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;font-weight:700}
+.topic .row span{color:var(--ink-dim);font-size:12px;font-weight:600}
+.tbar{height:6px;border-radius:99px;background:rgba(125,140,170,.2);overflow:hidden;margin-top:8px}
+.tbar i{display:block;height:100%;border-radius:99px}
+.tbar i.good{background:linear-gradient(90deg,#2f9d78,var(--ok))}
+.tbar i.mid{background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.tbar i.weak{background:linear-gradient(90deg,#a3313f,var(--bad))}
+.advice{font-size:13.5px;color:var(--ink2);margin:12px 0 0;padding:12px;border-radius:14px;
+  background:var(--gold-soft);border:1px solid var(--line)}
+.advice b{color:var(--gold)}
+.rev{padding:15px 14px;margin-bottom:12px;border-radius:var(--radius);background:linear-gradient(160deg,var(--card2),var(--card));
+  border:1px solid var(--line);box-shadow:var(--shadow)}
+.rev .head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.pill{font-size:11px;font-weight:800;padding:5px 10px;border-radius:99px;white-space:nowrap}
+.pill.ok{background:rgba(79,214,164,.16);color:var(--ok);border:1px solid rgba(79,214,164,.4)}
+.pill.bad{background:rgba(255,123,138,.15);color:var(--bad);border:1px solid rgba(255,123,138,.4)}
+.pill.na{background:var(--gold-soft);color:var(--gold);border:1px solid var(--line)}
+.ans{margin-top:12px;padding:12px;border-radius:14px;background:rgba(79,214,164,.08);border:1px solid rgba(79,214,164,.25)}
+.ans .lbl{font-size:11.5px;font-weight:800;color:var(--ok);margin-bottom:4px}
+.ans .val{direction:ltr;text-align:left;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.ex{margin-top:11px;padding:12px;border-radius:14px;background:var(--opt);border:1px solid var(--opt-line)}
+.ex .lbl{font-size:11.5px;font-weight:800;color:var(--gold);margin-bottom:6px}
+.ex p{margin:0 0 8px;font-size:13.5px;color:var(--ink2)}
+.ex p:last-child{margin-bottom:0}
+.ex p.en{direction:ltr;text-align:left;color:var(--ink-dim);font-size:13px}
+.src{font-size:11.5px;color:var(--ink-dim);margin-top:10px;padding-top:9px;border-top:1px dashed var(--opt-line)}
+.footer{text-align:center;font-size:11.5px;color:var(--ink-dim);margin-top:18px;opacity:.85}
+.hide{display:none!important}
+@media(max-width:380px){ .stats{grid-template-columns:repeat(2,1fr)} .brand h1{font-size:20px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <button class="theme" id="themeBtn" type="button">☾ نايت</button>
+    <div class="kicker">FOUNDATIONS</div>
+    <h1>كويز العملي — د. منى عبد الرحمن</h1>
+    <p>العلامات الحيوية: النبض · التنفس · ضغط الدم · الحرارة</p>
+  </header>
+
+  <section class="card" id="start">
+    <p class="intro">كل سؤال مكتوب فوقه اسم المحاضرة ورقم السلايد اللي جاي منه. <b>مفيش إجابة ولا تلميح وإنت بتحل</b> — التصحيح والنتيجة والتحليل والشرح في الآخر.</p>
+    <div class="chips" id="chips"></div>
+    <div class="note" id="startNote"></div>
+    <button class="btn" id="go" type="button">ابدأ الكويز</button>
+  </section>
+
+  <section class="card hide" id="quiz">
+    <div class="meta"><span id="qCount"></span><span id="qDone"></span></div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="tags" id="qTags"></div>
+    <div class="q-en" id="qEn"></div>
+    <div class="q-ar" id="qAr"></div>
+    <div class="opts" id="qOpts"></div>
+    <div class="nav">
+      <button class="btn ghost" id="prev" type="button">السابق</button>
+      <button class="btn" id="next" type="button">التالي</button>
+    </div>
+  </section>
+
+  <section class="card hide" id="result">
+    <div class="ring" id="ring"><div style="text-align:center"><b id="pct">0%</b><span id="scoreLine"></span></div></div>
+    <div class="stats">
+      <div class="stat ok"><b id="sOk">0</b><span>صح</span></div>
+      <div class="stat bad"><b id="sBad">0</b><span>غلط</span></div>
+      <div class="stat na"><b id="sNa">0</b><span>بدون إجابة</span></div>
+      <div class="stat"><b id="sEssay">0</b><span>كتابة</span></div>
+    </div>
+    <h2 class="sec">تحليل نقاط الضعف</h2>
+    <div class="topics" id="topics"></div>
+    <div class="advice" id="advice"></div>
+    <button class="btn" id="showAll" type="button">شوف التصحيح كامل</button>
+    <button class="btn ghost" id="showWrong" type="button">الغلط بس</button>
+    <button class="btn ghost" id="again" type="button">ابدأ من جديد</button>
+  </section>
+
+  <div id="review"></div>
+
+  <footer class="footer">الأسئلة من محاضرات د. منى عبد الرحمن — أساسيات التمريض ١ عملي (05 نبض · 06 تنفس · 07 ضغط · 08 حرارة) + أسئلة كويزاتها.</footer>
+</div>
+
+<script src="q-pulse.js"></script>
+<script src="q-respiration.js"></script>
+<script src="q-bp.js"></script>
+<script src="q-temperature.js"></script>
+<script src="q-mona.js"></script>
+<script>
+const LECT={
+  pulse:{ar:"05 - Pulse · النبض",short:"النبض",file:"05 - Pulse - Lecture"},
+  resp:{ar:"06 - Respiration · التنفس",short:"التنفس",file:"06 - Respiration - Lecture"},
+  bp:{ar:"07 - Blood Pressure · ضغط الدم",short:"الضغط",file:"07 - Blood Pressure - Lecture"},
+  temp:{ar:"08 - Temperature · الحرارة",short:"الحرارة",file:"08 - Temperature - Lecture"},
+  mona1:{ar:"أسئلة د. منى — كويز 1 (العلامات الحيوية)",short:"أسئلة د. منى",file:"Quiz 1"},
+  mona2:{ar:"أسئلة د. منى — كويز 2 (صح/غلط)",short:"أسئلة د. منى",file:"Quiz 2"}
+};
+const letters=["أ","ب","ج","د"];
+let filter="all", list=[], sel=[], idx=0, finished=false;
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function pool(){
+  if(filter==="all") return QB.slice();
+  if(filter==="lect") return QB.filter(q=>q.sec==="lect");
+  return QB.filter(q=>q.sec==="mona");
+}
+function scored(list){ return list.filter(q=>q.type!=="essay").length; }
+
+function renderChips(){
+  const items=[["all","كل الأسئلة",QB.length],["lect","أسئلة المحاضرات",QB.filter(q=>q.sec==="lect").length],["mona","أسئلة د. منى",QB.filter(q=>q.sec==="mona").length]];
+  $("chips").innerHTML=items.map(([k,t,n])=>
+    `<button type="button" class="chip ${filter===k?'on':''}" data-f="${k}">${t}<small>${n} سؤال</small></button>`).join("");
+  [...$("chips").children].forEach(b=>b.onclick=()=>{filter=b.dataset.f;renderChips();noteStart();});
+}
+function noteStart(){
+  const p=pool();
+  const counts={};
+  p.forEach(q=>counts[q.lec]=(counts[q.lec]||0)+1);
+  const order=["pulse","resp","bp","temp","mona1","mona2"];
+  const parts=order.filter(k=>counts[k]).map(k=>`${LECT[k].short} <b>${counts[k]}</b>`).join(" · ");
+  $("startNote").innerHTML=`${parts}.<br>المجموع <b>${p.length}</b> سؤال، منهم <b>${scored(p)}</b> بتتحسب في الدرجة`+
+    (p.some(q=>q.type==="essay")?` و <b>${p.filter(q=>q.type==="essay").length}</b> سؤال كتابة بيتعرض إجابته النموذجية في التصحيح.`:".");
+  $("go").textContent=`ابدأ (${p.length} سؤال)`;
+}
+
+function start(){
+  list=pool(); sel=list.map(()=>null); idx=0; finished=false;
+  $("start").classList.add("hide"); $("result").classList.add("hide");
+  $("review").innerHTML=""; $("quiz").classList.remove("hide");
+  paint(); window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function paint(){
+  const q=list[idx];
+  const done=sel.filter(v=>v!==null).length;
+  $("qCount").textContent=`سؤال ${idx+1} من ${list.length}`;
+  $("qDone").textContent=`إجابات: ${done}`;
+  $("bar").style.width=(idx/list.length*100)+"%";
+  const L=LECT[q.lec];
+  const isMona=q.sec==="mona";
+  $("qTags").innerHTML=
+    `<span class="tag ${isMona?'':'grey'}">${esc(L.ar)}</span>`+
+    (isMona?"":`<span class="tag grey">سلايد ${esc(q.slide)}</span>`)+
+    (q.type==="tf"?`<span class="tag grey">صح / غلط</span>`:"")+
+    (q.type==="essay"?`<span class="tag grey">سؤال كتابة</span>`:"");
+  $("qEn").textContent=q.q;
+  $("qAr").textContent=q.qa||"";
+  const box=$("qOpts");
+  if(q.type==="essay"){
+    box.innerHTML=`<div class="note">ده سؤال كتابة من كويز د. منى — اكتب إجابتك في دماغك أو على ورقة، والإجابة النموذجية هتظهرلك في التصحيح. مش بيتحسب في الدرجة.</div>`;
+  }else{
+    box.innerHTML=q.o.map((o,i)=>
+      `<button type="button" class="opt ${sel[idx]===i?'sel':''}" data-i="${i}">
+        <span class="mark">${letters[i]}</span><span class="txt">${esc(o)}</span></button>`).join("");
+    [...box.children].forEach(b=>b.onclick=()=>{sel[idx]=+b.dataset.i;paint();});
+  }
+  $("prev").disabled=idx===0;
+  $("prev").style.opacity=idx===0?.4:1;
+  $("next").textContent=idx===list.length-1?"خلّص واعرض النتيجة":"التالي";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("prev").onclick=()=>{ if(idx>0){idx--;paint();} };
+$("next").onclick=()=>{ if(idx<list.length-1){idx++;paint();} else finish(); };
+
+function topicStats(){
+  const t={};
+  list.forEach((q,i)=>{
+    if(q.type==="essay") return;
+    const k=q.lec;
+    t[k]=t[k]||{ok:0,total:0,slides:[]};
+    t[k].total++;
+    if(sel[i]===q.a) t[k].ok++;
+    else if(q.sec==="lect"&&q.slide) t[k].slides.push(q.slide);
+  });
+  return t;
+}
+
+function finish(){
+  finished=true;
+  let ok=0,bad=0,na=0,essay=0;
+  list.forEach((q,i)=>{
+    if(q.type==="essay"){essay++;return;}
+    if(sel[i]===null){na++;return;}
+    if(sel[i]===q.a) ok++; else bad++;
+  });
+  const tot=ok+bad+na;
+  const pct=tot?Math.round(ok/tot*100):0;
+  $("pct").textContent=pct+"%";
+  $("ring").style.setProperty("--p",pct+"%");
+  $("scoreLine").textContent=`${ok} من ${tot}`;
+  $("sOk").textContent=ok; $("sBad").textContent=bad; $("sNa").textContent=na; $("sEssay").textContent=essay;
+
+  const t=topicStats();
+  const keys=Object.keys(t).sort((a,b)=>(t[a].ok/t[a].total)-(t[b].ok/t[b].total));
+  $("topics").innerHTML=keys.map(k=>{
+    const p=Math.round(t[k].ok/t[k].total*100);
+    const cls=p>=75?"good":(p>=50?"mid":"weak");
+    return `<div class="topic"><div class="row"><span>${esc(LECT[k].ar)}</span><span>${p}% · ${t[k].ok} من ${t[k].total}</span></div>
+      <div class="tbar"><i class="${cls}" style="width:${p}%"></i></div></div>`;
+  }).join("");
+
+  const weakest=keys.filter(k=>t[k].ok<t[k].total).slice(0,2);
+  if(!weakest.length){
+    $("advice").innerHTML="<b>ممتاز.</b> كل الأسئلة اللي جاوبتها صح. جرّب قسم تاني أو أعد من الأول بعد مراجعة سريعة.";
+  }else{
+    const lines=weakest.map(k=>{
+      const sl=[...new Set(t[k].slides)].sort((a,b)=>a-b);
+      const where=(k==="mona1"||k==="mona2")?"الأسئلة تاني من الكويز":(sl.length?("سلايد "+(sl.slice(0,8).join(", "))):"المحاضرة");
+      return `<b>${esc(LECT[k].ar)}</b> — راجع ${where}`;
+    });
+    $("advice").innerHTML="أهم حاجة تراجعها:<br>"+lines.join("<br>");
+  }
+  $("quiz").classList.add("hide"); $("result").classList.remove("hide");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function reviewCard(q,i){
+  const mine=sel[i];
+  const isEssay=q.type==="essay";
+  const state=isEssay?"essay":(mine===null?"na":(mine===q.a?"ok":"bad"));
+  const pill=state==="ok"?`<span class="pill ok">صح</span>`:state==="bad"?`<span class="pill bad">غلط</span>`:
+    state==="na"?`<span class="pill na">بدون إجابة</span>`:`<span class="pill na">كتابة</span>`;
+  const opts=isEssay?"":q.o.map((o,j)=>{
+    let cls="opt";
+    if(j===q.a) cls+=" ok";
+    else if(j===mine) cls+=" bad";
+    return `<div class="${cls}"><span class="mark">${letters[j]}</span><span class="txt">${esc(o)}</span></div>`;
+  }).join("");
+  const isMona=q.sec==="mona";
+  return `<div class="rev">
+    <div class="head"><div style="font-weight:800;font-size:13px;color:var(--ink-dim)">سؤال ${i+1}</div>${pill}</div>
+    <div class="tags"><span class="tag ${isMona?'':'grey'}">${esc(LECT[q.lec].ar)}</span>
+      ${isMona?"":`<span class="tag grey">سلايد ${esc(q.slide)}</span>`}</div>
+    <div class="q-en">${esc(q.q)}</div>
+    <div class="q-ar">${esc(q.qa||"")}</div>
+    <div class="opts">${opts}</div>
+    ${isEssay?"":`<div class="ans"><div class="lbl">الإجابة الصح</div><div class="val">${letters[q.a]} — ${esc(q.o[q.a])}</div></div>`}
+    <div class="ex"><div class="lbl">${isEssay?"الإجابة النموذجية":"الشرح"}</div>
+      <p>${esc(q.ex.ar)}</p><p class="en">${esc(q.ex.en)}</p></div>
+    <div class="src">${isMona?`<span dir="ltr">${esc(LECT[q.lec].file)}</span> — أسئلة د. منى بالنص`:`<span dir="ltr">${esc(LECT[q.lec].file)}</span> — سلايد ${esc(q.slide)}`}</div>
+  </div>`;
+}
+
+function showReview(onlyWrong){
+  const html=list.map((q,i)=>[q,i]).filter(([q,i])=>{
+    if(!onlyWrong) return true;
+    if(q.type==="essay") return false;
+    return sel[i]!==q.a;
+  }).map(([q,i])=>reviewCard(q,i)).join("");
+  $("review").innerHTML=html||`<div class="card">مفيش أخطاء 👌</div>`;
+  $("review").scrollIntoView({behavior:"smooth"});
+}
+$("showAll").onclick=()=>showReview(false);
+$("showWrong").onclick=()=>showReview(true);
+$("again").onclick=()=>{ $("result").classList.add("hide"); $("review").innerHTML=""; $("start").classList.remove("hide"); renderChips(); noteStart(); window.scrollTo({top:0,behavior:"smooth"}); };
+$("go").onclick=start;
+
+// theme
+const themeBtn=$("themeBtn");
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme",t);
+  themeBtn.textContent=t==="night"?"☾ نايت":"☀ نهار";
+  try{localStorage.setItem("monaQuizTheme",t);}catch(e){}
+}
+themeBtn.onclick=()=>applyTheme(document.documentElement.getAttribute("data-theme")==="night"?"day":"night");
+try{ const saved=localStorage.getItem("monaQuizTheme"); if(saved) applyTheme(saved); }catch(e){}
+
+renderChips(); noteStart();
+</script>
+</body>
+</html>
