@@ -28,7 +28,7 @@ body{
   line-height:1.55; -webkit-font-smoothing:antialiased;
 }
 body::before{
-  content:"";position:fixed;inset:-20% -10% auto -10%;height:70vh;z-index:-1;pointer-events:none;
+  content:"";position:fixed;inset:-15% -10% auto -10%;height:105vh;z-index:-1;pointer-events:none;
   background:
     radial-gradient(46% 42% at 18% 12%,rgba(91,141,255,.26),transparent 70%),
     radial-gradient(40% 38% at 84% 4%,rgba(232,194,90,.20),transparent 72%),
@@ -51,6 +51,8 @@ html[data-theme="light"] body::before{opacity:.55}
 /* ---------- screens ---------- */
 .screen{display:none;animation:in .34s cubic-bezier(.2,.8,.2,1)}
 .screen.on{display:block}
+#scr-cover.on{display:flex;align-items:center;min-height:calc(100dvh - 110px)}
+#scr-cover .cover{width:100%}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* ---------- cover ---------- */
 .cover{
@@ -85,10 +87,12 @@ h1{
 /* ---------- quiz ---------- */
 .qtop{position:sticky;top:0;z-index:5;padding:8px 0 10px;background:linear-gradient(180deg,var(--bg) 62%,transparent)}
 .qtop .row{display:flex;align-items:center;justify-content:space-between;font-size:.76rem;color:var(--mut);font-weight:700}
+.qtop .row b{direction:ltr;unicode-bidi:isolate}
 .qtop .row b{color:var(--txt);font-size:.9rem}
 .bar{height:6px;border-radius:99px;background:var(--line2);overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--gold));transition:width .35s cubic-bezier(.2,.8,.2,1)}
 .qcard{border:1px solid var(--line);border-radius:22px;padding:18px 16px 16px;background:var(--card);backdrop-filter:blur(14px);box-shadow:var(--shadow);margin-top:6px}
+.slide{direction:ltr}
 .slide{
   display:inline-flex;align-items:center;gap:6px;font-size:.7rem;font-weight:800;color:var(--blue);
   border:1px solid rgba(91,141,255,.35);background:rgba(91,141,255,.10);padding:4px 10px;border-radius:999px;letter-spacing:.04em
@@ -127,6 +131,7 @@ html[data-theme="light"] .opt .k{background:#eef2fb}
 .ring .val b{font-size:2.3rem;font-weight:900;line-height:1;display:block}
 .ring .val span{font-size:.72rem;color:var(--mut);font-weight:700}
 .verdict{font-size:1.02rem;font-weight:800;margin:8px 0 2px}
+.verdict.g{color:var(--ok)} .verdict.y{color:var(--gold)} .verdict.r{color:var(--no)}
 .verdict small{display:block;color:var(--mut);font-weight:600;font-size:.76rem;margin-top:4px}
 .sect{margin-top:18px}
 .sect h3{font-size:.82rem;letter-spacing:.06em;color:var(--gold);margin:0 0 10px;font-weight:800}
@@ -331,6 +336,7 @@ function finish(){
   else if (pct >= 75) { v = 'مستوى جيد جدًا'; s = 'الأساسيات ثابتة. ركّز على الأجزاء الضعيفة تحت وهتكمّل.'; }
   else if (pct >= 60) { v = 'محتاج مراجعة'; s = 'فيه أجزاء محتاجة تثبيت. اقرأ الشرح تحت وارجع للمحاضرة في الأجزاء الضعيفة.'; }
   else { v = 'لازم تعيد المحاضرة'; s = 'ارجع للمحاضرة سلايد سلايد، وبعدين أعد الكويز تاني.'; }
+  $('verdict').className = 'verdict ' + (pct >= 75 ? 'g' : pct >= 60 ? 'y' : 'r');
   $('verdict').innerHTML = v + '<small>' + s + '</small>';
 
   // topic bars
