@@ -256,9 +256,11 @@ function noteStart(){
   const p=pool();
   const counts={};
   p.forEach(q=>counts[q.lec]=(counts[q.lec]||0)+1);
-  const order=["pulse","resp","bp","temp","mona1","mona2"];
-  const parts=order.filter(k=>counts[k]).map(k=>`${LECT[k].short} <b>${counts[k]}</b>`).join(" · ");
-  $("startNote").innerHTML=`${parts}.<br>المجموع <b>${p.length}</b> سؤال، منهم <b>${scored(p)}</b> بتتحسب في الدرجة`+
+  const order=["pulse","resp","bp","temp"];
+  const parts=order.filter(k=>counts[k]).map(k=>`${LECT[k].short} <b>${counts[k]}</b>`);
+  const monaN=p.filter(q=>q.sec==="mona").length;
+  if(monaN) parts.push(`أسئلة د. منى <b>${monaN}</b>`);
+  $("startNote").innerHTML=`${parts.join(" · ")}.<br>المجموع <b>${p.length}</b> سؤال، منهم <b>${scored(p)}</b> بتتحسب في الدرجة`+
     (p.some(q=>q.type==="essay")?` و <b>${p.filter(q=>q.type==="essay").length}</b> سؤال كتابة بيتعرض إجابته النموذجية في التصحيح.`:".");
   $("go").textContent=`ابدأ (${p.length} سؤال)`;
 }
