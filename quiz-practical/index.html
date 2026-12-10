@@ -55,7 +55,12 @@ html[data-theme="light"] body::before{opacity:.55}
 #scr-quiz.on{display:flex;flex-direction:column;min-height:calc(100dvh - 100px)}
 #scr-quiz .qtop{flex:0 0 auto}
 #scr-quiz .qcard{margin-top:auto;margin-bottom:auto;width:100%}
-.qtop .row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%;text-align:left}
+.qtop .row{padding:0 2px}
+.qtop .row span{
+  white-space:nowrap;font-size:.68rem;font-weight:800;color:var(--gold);
+  border:1px solid var(--line);background:rgba(232,194,90,.08);border-radius:999px;padding:3px 10px;
+}
+html[data-theme="light"] .qtop .row span{background:rgba(168,121,26,.08)}
 #scr-cover .cover{width:100%}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* ---------- cover ---------- */
