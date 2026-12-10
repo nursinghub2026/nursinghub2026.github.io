@@ -363,10 +363,11 @@ function buildReview(){
       const ans = q.a!==null
         ? `<div class="ans"><div class="lbl">الإجابة الصح</div><div class="val">${esc(strip(q.o[q.a][0]))}</div>
              <div class="note" style="margin-top:5px;font-size:12px">${esc(mine)}</div></div>`
-        : `<div class="ans na"><div class="lbl">${q.doc?"السؤال فيه أكتر من إجابة صح":"إجابة السؤال مش في المحاضرة"}</div><div class="val">${esc(q.note_ar||"")}</div>
+        : `<div class="ans na"><div class="lbl">${q.doc?"السؤال فيه أكتر من إجابة صح":"إجابة السؤال مش في المحاضرة"}</div><div class="val">${esc(q.doc?"الإجابة محتاجة قرار د. حياة":"مفيش إجابة مطبوعة على السلايد")}</div>
              ${sel[i]!==null?`<div class="note" style="margin-top:6px;font-size:12px">${esc(mine)}</div>`:""}</div>`;
       const ex = q.ex_ar?`<div class="ex"><div class="lbl">الشرح</div><p>${esc(q.ex_ar)}</p><p class="en">${esc(q.ex_en||"")}</p></div>`
-        : (q.note_en?`<div class="ex"><div class="lbl">بالإنجليزي</div><p class="en">${esc(q.note_en)}</p></div>`:"");
+        : (q.note_ar?`<div class="ex"><div class="lbl">الشرح</div><p>${esc(q.note_ar)}</p>${q.note_en?`<p class="en">${esc(q.note_en)}</p>`:""}</div>`
+        : (q.note_en?`<div class="ex"><div class="lbl">بالإنجليزي</div><p class="en">${esc(q.note_en)}</p></div>`:""));
       return `<div class="glass rev"><div class="head"><span class="pill ${cls}">${label}</span>
         <span class="tag grey">سؤال ${i+1} · ${esc(L.ar)} · سلايد ${esc(q.s)}</span></div>
         <div class="q-en">${esc(q.q)}</div><div class="q-ar">${esc(q.qa||"")}</div>
