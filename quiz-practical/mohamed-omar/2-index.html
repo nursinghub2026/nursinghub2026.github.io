@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050d1c">
+<title>كويز العملي — د. محمد عمر | FOUNDATIONS</title>
+<meta name="description" content="٦٠ سؤال اختيار من متعدد من محاضرات العملي السبعة لد. محمد عمر — أساسيات التمريض ١ عملي.">
+<link rel="icon" href="/fdq-favicon-64.png">
+<link rel="apple-touch-icon" href="/fdq-apple-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#050d1c; --bg1:#0a1a33; --bg2:#071427;
+  --card:rgba(255,255,255,.055); --card2:rgba(255,255,255,.09);
+  --line:rgba(233,201,109,.20); --line2:rgba(255,255,255,.10);
+  --gold:#e9c96d; --gold2:#c9a227; --gold-ink:#22190a;
+  --ink:#eef3fb; --dim:#a4b4cc; --dim2:#7d8ea8;
+  --ok:#46d6a0; --bad:#ff7b8a; --warn:#ffc861; --info:#6fb6ff;
+  --r:20px; --r-sm:14px;
+  --shadow:0 18px 40px rgba(0,0,0,.42);
+}
+html[data-theme="light"]{
+  --bg0:#f2f5fb; --bg1:#e8eef8; --bg2:#f7f9fd;
+  --card:#ffffff; --card2:#ffffff;
+  --line:rgba(29,54,94,.14); --line2:rgba(29,54,94,.12);
+  --gold:#a8862b; --gold2:#8a6d17; --gold-ink:#fffaf0;
+  --ink:#10203a; --dim:#4c5f7d; --dim2:#6b7d99;
+  --ok:#0f9d6d; --bad:#d2384b; --warn:#b97d09; --info:#2b6fd4;
+  --shadow:0 12px 30px rgba(21,44,80,.12);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh; min-height:100dvh;
+  font-family:"Cairo",-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1100px 620px at 88% -12%, rgba(233,201,109,.12), transparent 62%),
+    radial-gradient(880px 560px at -12% 108%, rgba(70,130,220,.16), transparent 60%),
+    linear-gradient(172deg, var(--bg0) 0%, var(--bg1) 52%, var(--bg2) 100%);
+  background-attachment:fixed;
+  padding:calc(14px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom));
+  line-height:1.65; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  transition:background .25s,color .25s;
+}
+.app{max-width:660px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 14px;margin-bottom:12px}
+html[data-theme="light"] .card{border-color:var(--line2)}
+.hide{display:none !important}
+
+/* top */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 2px 14px}
+.brandline{display:flex;align-items:center;gap:9px}
+.dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(150deg,var(--gold),var(--gold2));box-shadow:0 0 0 4px rgba(233,201,109,.13)}
+.brandline b{font-size:12.5px;letter-spacing:.24em;color:var(--gold);font-weight:800}
+.themebtn{
+  display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border-radius:12px;
+  background:var(--card);border:1px solid var(--line2);color:var(--ink);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;
+}
+.hero{text-align:center;padding:2px 4px 0}
+.hero h1{
+  margin:2px 0 6px;font-size:clamp(23px,6.4vw,30px);font-weight:900;letter-spacing:-.3px;line-height:1.3;
+  background:linear-gradient(96deg,#fff6dc,var(--gold) 46%,var(--gold2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+html[data-theme="light"] .hero h1{background:linear-gradient(96deg,#7a5d10,var(--gold) 55%,#5c460c);-webkit-background-clip:text;background-clip:text}
+.hero p{margin:0;color:var(--dim);font-size:14px}
+.hero .doc{margin-top:8px;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(233,201,109,.10);border:1px solid var(--line);color:var(--gold);font-size:13px;font-weight:700}
+
+/* rules */
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.rules li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:var(--dim);line-height:1.6}
+.rules li i{flex:0 0 auto;width:22px;height:22px;border-radius:8px;background:rgba(233,201,109,.14);color:var(--gold);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;margin-top:2px}
+.rules li b{color:var(--ink);font-weight:800}
+
+/* chips */
+.sectitle{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;font-size:13px;color:var(--dim2);font-weight:700}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:var(--r-sm);background:rgba(255,255,255,.04);border:1px solid var(--line2);font-size:13px;font-weight:700;color:var(--ink)}
+html[data-theme="light"] .chip{background:#f6f8fd}
+.chip .n{flex:0 0 auto;min-width:24px;height:24px;border-radius:8px;background:rgba(233,201,109,.16);color:var(--gold);display:grid;place-items:center;font-size:11.5px;font-weight:900}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* buttons */
+.btn{
+  width:100%;min-height:58px;border:0;border-radius:16px;font-family:inherit;font-size:17px;font-weight:900;
+  cursor:pointer;letter-spacing:.2px;color:var(--gold-ink);
+  background:linear-gradient(160deg,#f6e2a6,var(--gold) 42%,var(--gold2));
+  box-shadow:0 14px 28px rgba(233,201,109,.20);transition:transform .12s,box-shadow .18s,opacity .18s;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+}
+.btn:active{transform:translateY(1px) scale(.996)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2);box-shadow:none}
+.btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.btn.sm{min-height:48px;font-size:14.5px;border-radius:13px}
+.row{display:flex;gap:9px}
+.row .btn{flex:1}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:10px 12px;border-radius:var(--r-sm);background:rgba(255,255,255,.035);border:1px solid var(--line2)}
+html[data-theme="light"] .toggle{background:#f6f8fd}
+.toggle p{margin:0;font-size:13px;color:var(--dim)}
+.toggle b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:1px}
+.sw{position:relative;flex:0 0 auto;width:50px;height:29px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid var(--line2);cursor:pointer;transition:.18s}
+.sw::after{content:"";position:absolute;top:3px;right:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.18s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.sw.on{background:linear-gradient(150deg,var(--gold),var(--gold2));border-color:transparent}
+.sw.on::after{transform:translateX(-21px)}
+
+/* quiz head */
+.qbar{position:sticky;top:0;z-index:9;margin:-14px -14px 12px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(180deg,var(--bg0) 62%,rgba(5,13,28,0));backdrop-filter:blur(8px)}
+html[data-theme="light"] .qbar{background:linear-gradient(180deg,var(--bg0) 62%,rgba(242,245,251,0))}
+.qbar .line{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--dim2);font-weight:700;margin-bottom:7px}
+.qbar .line b{color:var(--ink);font-size:13.5px}
+.track{height:7px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden}
+html[data-theme="light"] .track{background:rgba(29,54,94,.12)}
+.track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .28s ease}
+
+/* question */
+.qmeta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(111,182,255,.12);color:var(--info);border:1px solid rgba(111,182,255,.22)}
+.tag.slide{background:rgba(233,201,109,.12);color:var(--gold);border-color:var(--line)}
+.tag.lec{background:rgba(70,214,160,.11);color:var(--ok);border-color:rgba(70,214,160,.22)}
+.qtext{
+  font-size:clamp(16.5px,4.5vw,18.5px);font-weight:800;line-height:1.5;letter-spacing:-.1px;
+  direction:ltr;text-align:left;margin:0 0 4px;
+}
+.qtext em{font-style:normal;color:var(--gold)}
+.qnote{font-size:12.5px;color:var(--dim2);margin:9px 0 0;direction:ltr;text-align:left}
+
+/* options */
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:13px 14px;
+  border-radius:15px;border:1.5px solid var(--line2);background:rgba(255,255,255,.04);
+  color:var(--ink);font-family:inherit;font-size:15.5px;font-weight:600;line-height:1.45;
+  text-align:left;direction:ltr;cursor:pointer;transition:.15s;
+}
+html[data-theme="light"] .opt{background:#f7f9fd}
+.opt:active{transform:scale(.994)}
+.opt .k{
+  flex:0 0 auto;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  background:rgba(255,255,255,.07);border:1px solid var(--line2);font-size:13px;font-weight:900;color:var(--dim);
+}
+.opt.sel{border-color:var(--gold);background:linear-gradient(160deg,rgba(233,201,109,.20),rgba(233,201,109,.07));box-shadow:0 8px 22px rgba(233,201,109,.12)}
+.opt.sel .k{background:linear-gradient(150deg,var(--gold),var(--gold2));color:var(--gold-ink);border-color:transparent}
+.opt .t{flex:1}
+
+/* result */
+.ringwrap{display:grid;place-items:center;margin:6px 0 4px}
+.ring{position:relative;width:190px;height:190px}
+.ring svg{transform:rotate(-90deg);width:100%;height:100%}
+.ring circle{fill:none;stroke-width:12;stroke-linecap:round}
+.ring .bgc{stroke:rgba(255,255,255,.09)}
+html[data-theme="light"] .ring .bgc{stroke:rgba(29,54,94,.10)}
+.ring .fgc{stroke:url(#gr)}
+.ring .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .mid b{display:block;font-size:44px;font-weight:900;line-height:1;letter-spacing:-2px;color:var(--ink);-webkit-text-fill-color:currentColor;background:none}
+.ring .mid span{display:block;font-size:12.5px;color:var(--dim);margin-top:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 4px}
+.stat{padding:12px 8px;border-radius:var(--r-sm);text-align:center;background:rgba(255,255,255,.04);border:1px solid var(--line2)}
+html[data-theme="light"] .stat{background:#f7f9fd}
+.stat b{display:block;font-size:22px;font-weight:900;line-height:1.1}
+.stat span{font-size:11.5px;color:var(--dim2);font-weight:700}
+.stat.ok b{color:var(--ok)} .stat.bad b{color:var(--bad)} .stat.na b{color:var(--warn)}
+
+/* breakdown */
+.lecrow{margin-bottom:13px}
+.lecrow .t{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:800;margin-bottom:6px;gap:8px;color:var(--ink)}
+.lecrow .t b{color:var(--ink);-webkit-text-fill-color:currentColor}
+.lecrow .t span{font-size:12px;color:var(--dim2);font-weight:700;flex:0 0 auto}
+.lecrow .track{height:9px}
+.lecrow .track i{background:linear-gradient(90deg,var(--ok),#2ec48f)}
+.lecrow.warn .track i{background:linear-gradient(90deg,var(--warn),#e0a03a)}
+.lecrow.bad .track i{background:linear-gradient(90deg,var(--bad),#e0576a)}
+.verdict{margin-top:6px;padding:13px 14px;border-radius:var(--r-sm);font-size:13.5px;line-height:1.7;border:1px solid var(--line2);background:rgba(255,255,255,.035)}
+html[data-theme="light"] .verdict{background:#f7f9fd}
+.verdict b{color:var(--ink)}
+.verdict.weak{border-color:rgba(255,123,138,.35);background:rgba(255,123,138,.08)}
+.verdict.good{border-color:rgba(70,214,160,.32);background:rgba(70,214,160,.08)}
+
+/* review */
+.filters{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.fbtn{flex:0 0 auto;padding:9px 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--dim);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.fbtn.on{background:rgba(233,201,109,.16);border-color:var(--line);color:var(--gold)}
+.rev{border-radius:var(--r);border:1px solid var(--line2);background:var(--card);padding:15px 14px;margin-bottom:11px}
+.rev .h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.rev .num{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:900;background:rgba(255,255,255,.07);color:var(--dim)}
+.rev.ok .num{background:rgba(70,214,160,.16);color:var(--ok)}
+.rev.bad .num{background:rgba(255,123,138,.16);color:var(--bad)}
+.rev.na .num{background:rgba(255,200,97,.16);color:var(--warn)}
+.rev .qq{font-size:15px;font-weight:800;line-height:1.5;direction:ltr;text-align:left;margin:0 0 12px}
+.ans{display:flex;gap:9px;padding:10px 12px;border-radius:11px;font-size:14px;line-height:1.5;margin-bottom:7px;direction:ltr;text-align:left;border:1px solid transparent}
+.ans .k{flex:0 0 auto;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:900}
+.ans.right{background:rgba(70,214,160,.10);border-color:rgba(70,214,160,.28)}
+.ans.right .k{background:var(--ok);color:#04231a}
+.ans.wrong{background:rgba(255,123,138,.10);border-color:rgba(255,123,138,.28)}
+.ans.wrong .k{background:var(--bad);color:#2b0508}
+.exp{margin-top:10px;padding-top:11px;border-top:1px dashed var(--line2)}
+.exp p{margin:0 0 7px;font-size:13.5px;line-height:1.7;color:var(--dim)}
+.exp p.en{direction:ltr;text-align:left;color:var(--ink);opacity:.92}
+.exp p b{color:var(--gold);font-weight:800}
+.foot{text-align:center;color:var(--dim2);font-size:12px;margin:18px 0 6px;line-height:1.8}
+@media(max-width:360px){.chips{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat.na{grid-column:span 2}}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="top">
+    <div class="brandline"><i class="dot"></i><b>FOUNDATIONS</b></div>
+    <button class="themebtn" id="themeBtn" type="button"><span id="themeIcon">🌙</span><span id="themeTxt">وضع نايت</span></button>
+  </div>
+
+  <!-- ============ START ============ -->
+  <section id="screenStart">
+    <div class="hero">
+      <h1>كويز العملي الكبير</h1>
+      <p>ستين سؤال اختيار من متعدد — من محاضرات العملي بالنص</p>
+      <div class="doc">د. محمد عمر</div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <ul class="rules">
+        <li><i>1</i><div><b>مفيش تصحيح أثناء الحل.</b> اختار إجابتك وكمّل — النتيجة والشرح في الآخر بس.</div></li>
+        <li><i>2</i><div><b>كل سؤال من محاضرة.</b> فوق السؤال اسم المحاضرة ورقم السلايد اللي الإجابة منه.</div></li>
+        <li><i>3</i><div><b>تقدر ترجع وتغيّر إجابتك</b> قبل ما تسلّم، واللي تسيبه فاضي يتحسب بدون إجابة.</div></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="sectitle"><span>توزيع الأسئلة على المحاضرات</span><span id="totalLbl"></span></div>
+      <div class="chips" id="chips"></div>
+      <div class="toggle">
+        <div><b>ترتيب عشوائي</b><p>يرتّب الأسئلة والاختيارات بشكل مختلف كل مرة</p></div>
+        <div class="sw on" id="swShuffle" role="switch" aria-checked="true" tabindex="0"></div>
+      </div>
+      <button class="btn" id="startBtn" style="margin-top:14px">ابدأ الكويز</button>
+    </div>
+
+    <div class="foot">الأسئلة من محاضرات د. محمد عمر — أساسيات التمريض ١ عملي<br>غسل الإيد الروتيني والجراحي · PPE · الجوانتري المعقمة · سحب الدواء · الحقن</div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="screenQuiz" class="hide">
+    <div class="qbar">
+      <div class="line"><span id="qPos">السؤال ١ / ٦٠</span><span id="qAnswered">٠ متجاوب</span></div>
+      <div class="track"><i id="bar"></i></div>
+    </div>
+
+    <div class="card" id="qCard">
+      <div class="qmeta">
+        <span class="tag lec" id="qLec"></span>
+        <span class="tag slide" id="qSlide"></span>
+      </div>
+      <p class="qtext" id="qText"></p>
+      <div class="opts" id="qOpts"></div>
+      <div class="row" style="margin-top:18px">
+        <button class="btn ghost" id="prevBtn" type="button">السابق</button>
+        <button class="btn" id="nextBtn" type="button">التالي</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="screenResult" class="hide">
+    <div class="hero" style="margin-bottom:14px">
+      <h1 style="font-size:clamp(20px,5.4vw,25px)">نتيجتك</h1>
+      <p id="resSub"></p>
+    </div>
+
+    <div class="card">
+      <div class="ringwrap">
+        <div class="ring">
+          <svg viewBox="0 0 120 120">
+            <defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f6e2a6"/><stop offset="55%" stop-color="#e9c96d"/><stop offset="100%" stop-color="#c9a227"/>
+            </linearGradient></defs>
+            <circle class="bgc" cx="60" cy="60" r="52"/>
+            <circle class="fgc" id="ringFg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+          </svg>
+          <div class="mid"><b id="pct">0%</b><span id="scoreLine"></span></div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat ok"><b id="sOk">0</b><span>صح</span></div>
+        <div class="stat bad"><b id="sBad">0</b><span>غلط</span></div>
+        <div class="stat na"><b id="sNa">0</b><span>بدون إجابة</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sectitle"><span>تحليل نقاط الضعف — لكل محاضرة</span><span id="timeLbl"></span></div>
+      <div id="lecBreak"></div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+
+    <button class="btn" id="reviewBtn" type="button">شوف التصحيح والشرح كامل</button>
+    <button class="btn ghost" id="againBtn" type="button" style="margin-top:9px">أعد الكويز من جديد</button>
+  </section>
+
+  <!-- ============ REVIEW ============ -->
+  <section id="screenReview" class="hide">
+    <div class="hero" style="margin-bottom:12px">
+      <h1 style="font-size:clamp(19px,5vw,23px)">التصحيح والشرح</h1>
+      <p id="revSub"></p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="fbtn on" data-f="all" type="button">الكل</button>
+      <button class="fbtn" data-f="bad" type="button">الغلط</button>
+      <button class="fbtn" data-f="na" type="button">بدون إجابة</button>
+      <button class="fbtn" data-f="ok" type="button">الصح</button>
+    </div>
+    <div id="revList"></div>
+    <button class="btn ghost" id="backBtn" type="button" style="margin-top:8px">رجوع للنتيجة</button>
+  </section>
+
+</div>
+
+<script>
+window.DATA = [{"l":"01","sl":5,"q":"The lecture lists five moments for hand hygiene, then adds further times on the next slide. Which of the following is one of the additional times — not one of the five moments?","o":["After removing gloves","Before and after each procedure","After touching patient surroundings","After contact with body fluids"],"a":0,"en":"Slide 6 adds: after coughing or sneezing, after using the toilet, before/during/after preparing food, and after removing gloves.","ar":"سلايد ٦ بيضيف: بعد الكحة أو العطس، بعد دخول الحمام، قبل وأثناء وبعد تحضير الأكل، وبعد خلع الجوانتي."},{"l":"01","sl":5,"q":"A nurse adjusts the side rails and the over-bed table of a patient, then leaves the room without touching the patient. Which moment of hand hygiene applies?","o":["After handling soiled equipment","After touching patient surroundings","After contact with body fluids","Before and after direct patient contact"],"a":1,"en":"Touching surfaces in the patient's immediate environment is the fifth moment: after touching patient surroundings.","ar":"لمس الأسطح المحيطة بالمريض هو المومنت الخامس: بعد لمس محيط المريض."},{"l":"01","sl":8,"q":"Which statement correctly describes transient bacterial flora of the hands?","o":["Cling to the skin and need a brush","Always pathogenic when on the hands","Greatest in number under the fingernails","Present in stable numbers on the skin"],"a":2,"en":"Transient flora occur with activities of daily living, are few on clean exposed skin, and are found in greatest number under the fingernails.","ar":"الفولورا العابرة بتيجي من أنشطة الحياة اليومية، قليلة على الجلد النظيف، وأكتر عدد تحت الأظافر."},{"l":"01","sl":9,"q":"Resident flora differ from transient flora mainly because resident flora:","o":["Are found only under the fingernails","Are always pathogenic when present","Disappear completely after one wash","Need friction with a brush to be removed"],"a":3,"en":"Resident flora cling to the skin, are stable in number and type, and need considerable friction with a brush to be removed.","ar":"الفولورا المستوطنة ملتصقة بالجلد وثابتة في العدد والنوع، ومحتاجة فرك شديد بالفرشاة عشان تتشال."},{"l":"01","sl":11,"q":"Which action is specifically prohibited before and during routine hand washing?","o":["Rinsing the hands with hot water","Keeping the natural nails short","Removing all rings and watches","Drying the hands well afterwards"],"a":0,"en":"The precautions state: do not use hot water to rinse hands. All the other items are required, not prohibited.","ar":"الاحتياطات بتنص: ممنوع استخدام مياه سخنة في شطف الإيد. باقي الاختيارات مطلوبة أصلاً مش ممنوعة."},{"l":"01","sl":13,"q":"Why does the nurse keep the hands lower than the elbows during routine hand washing?","o":["So the soap lather lasts longer on the palms","So water flows toward the fingertips","To keep the sleeves of the uniform dry","To reduce splashing onto the floor"],"a":1,"en":"Keeping hands lower than elbows lets water flow toward the fingertips, so dirty water does not run back up the arms.","ar":"إن الإيد تبقى أقل من الكوع بيخلي المية تجري ناحية أطراف الصوابع، فالمية الوسخة ما ترجعش لفوق على الذراع."},{"l":"01","sl":16,"q":"For how long should each hand be washed in the routine hand washing procedure?","o":["At least 2 to 3 minutes","At least 45 to 60 seconds","At least 15 to 30 seconds","At least 5 to 10 minutes"],"a":2,"en":"The procedure states: wash hands for at least 15 to 30 seconds for each hand.","ar":"الإجراء بينص: اغسل إيديك لمدة ١٥–٣٠ ثانية على الأقل لكل إيد."},{"l":"01","sl":16,"q":"Which is the correct technique for drying the hands at the end of routine hand washing?","o":["Leave the hands to air-dry without a towel","Begin at the forearms and move down to the fingers","Dry both hands together with one towel","Start at the fingers, then move to the forearms"],"a":3,"en":"Dry with a paper towel beginning with the fingers and moving upward toward the forearms, then discard it immediately.","ar":"النشف بمنديل ورقي يبدأ من الصوابع ويروح لفوق ناحية الساعد، وبعدها يترمي فوراً."},{"l":"01","sl":19,"q":"Which of these is NOT listed as an advantage of alcohol-based hand rubs?","o":["They remove visible dirt and organic material","They do not promote antibacterial resistance","They are less irritating to the skin","They are faster and easier to access"],"a":0,"en":"The listed advantages are speed, effectiveness, easy access, less irritation and no promotion of resistance. Removing visible dirt is not among them.","ar":"المزايا المذكورة: أسرع، أكتر فاعلية، أسهل في الوصول، أقل تهييج للجلد، ومش بتحفّز المقاومة. إزالة الأوساخ الظاهرة مش منهم."},{"l":"02","sl":4,"q":"Surgical hand scrubbing is best defined as:","o":["Rubbing the hands with alcohol gel until the skin is dry","Mechanical washing and chemical antisepsis of the hands and arms","Washing the hands and forearms with plain soap and water only","Cleaning the hands after removing the gown and gloves"],"a":1,"en":"It is the process of removing as many microorganisms as possible from hands and arms by mechanical washing and chemical antisepsis before participating in surgery.","ar":"هي إزالة أكبر عدد ممكن من الميكروبات من الإيد والذراع بالغسل الميكانيكي والتطهير الكيميائي قبل المشاركة في العملية."},{"l":"02","sl":5,"q":"What distinguishes mechanical from chemical scrubbing?","o":["Mechanical uses an antimicrobial agent, chemical uses friction","Mechanical is done after gowning, chemical before gowning","Mechanical removes by friction, chemical by antimicrobial agent","Mechanical covers the hands only, chemical the forearms"],"a":2,"en":"Mechanical scrubbing removes microorganisms by friction; chemical scrubbing removes them by an antimicrobial agent.","ar":"الغسل الميكانيكي بيشيل الميكروبات بالاحتكاك، والكيميائي بالمادة المضادة للميكروبات."},{"l":"02","sl":7,"q":"How far above the elbow must the surgical scrub cover?","o":["3 inches above the elbow","1 inch above the elbow","To the middle of the upper arm","2 inches above the elbow"],"a":3,"en":"One purpose of the scrub is to scrub all surfaces of hands and arms up to 2 inches above the elbow.","ar":"من أهداف الغسل تنظيف كل أسطح الإيد والذراع لحد ٢ بوصة فوق الكوع."},{"l":"02","sl":29,"q":"How should the hands be held during and after the surgical scrub?","o":["Higher than the elbows at all times","Resting on the edge of the scrub sink","Lower than the elbows at all times","Level with the elbows"],"a":0,"en":"A key point to remember: both hands stay higher than the elbows, so water runs from the hands toward the elbows.","ar":"نقطة مهمة: الإيد الاتنين تفضل أعلى من الكوع، فالمية تجري من الإيد ناحية الكوع."},{"l":"02","sl":19,"q":"Using the time method, what is the total scrub time for one hand and forearm if each of the five areas takes 0.5 minute?","o":["5 minutes","2.5 minutes","1.5 minutes","3 minutes"],"a":1,"en":"Five areas at 0.5 minute each: fingertips, four sides of the fingers, palm, back of the hand and forearm = 2.5 minutes per limb.","ar":"خمس مناطق × ٠٫٥ دقيقة: أطراف الصوابع، الجوانب الأربعة للصوابع، الراحة، ظهر الإيد، والساعد = ٢٫٥ دقيقة للطرف الواحد."},{"l":"02","sl":20,"q":"In the brush-stroke method, how many circular strokes are used on the fingernails?","o":["20 circular strokes","15 circular strokes","30 circular strokes","10 circular strokes"],"a":2,"en":"Fingernails get 30 circular strokes; the four sides of each finger and the palm get 20.","ar":"الأظافر ٣٠ حركة دائرية، والجوانب الأربعة لكل صباع والراحة ٢٠ حركة."},{"l":"02","sl":21,"q":"Which side of the brush is used for the space under the fingernails?","o":["The flat handle end","The sponge side","Either side, they are equal","The bristle side"],"a":3,"en":"The sponge side is for the fingertips, but the bristle side is for the space under the fingernails.","ar":"الجزء الإسفنجي لأطراف الصوابع، أما الجزء الشعري (الفرشاة) فتحت الأظافر."},{"l":"02","sl":22,"q":"How is the forearm handled during the scrub?","o":["Divided into three-inch increments","Scrubbed only on the anterior surface of the arm","Divided into two-inch increments down to the wrist","Scrubbed in one long stroke from wrist to elbow"],"a":0,"en":"The forearm is divided into three-inch increments; the sponge side is used lengthwise with 20 circular strokes on four sides, ending 2 inches above the elbow.","ar":"الساعد بيتقسم لوحدات ٣ بوصة، والإسفنجة بتتحرك طولياً بـ٢٠ حركة دائرية على أربع جهات، وتنتهي ٢ بوصة فوق الكوع."},{"l":"02","sl":26,"q":"During hand drying after the surgical scrub, the towel is moved:","o":["In circles over the whole arm and hand","From the fingertips to the elbow, no retracing","From the elbow to the fingertips, no retracing","From the wrist to the fingertips only"],"a":1,"en":"Work from fingertips to elbow and do not retrace any area; dry all sides of the fingers, forearm and arm thoroughly.","ar":"النشف من أطراف الصوابع ناحية الكوع، ومن غير ما ترجع على نفس المكان، وتنشف كل الجهات كويس."},{"l":"03","sl":2,"q":"According to the lecture, OSHA defines personal protective equipment (PPE) as:","o":["Equipment worn to protect the patient from the nurse's hands","Disposable items that are used only inside the operating theatre","Clothing or equipment worn against infectious materials","Any uniform or badge worn by staff inside the hospital"],"a":2,"en":"OSHA defines PPE as specialized clothing or equipment worn by an employee for protection against infectious materials.","ar":"تعريف OSHA: ملابس أو أجهزة متخصصة بيرتديها العامل لحمايته من المواد المعدية."},{"l":"03","sl":3,"q":"Which of these activities calls for the full set of PPE — gown, mask, goggles and gloves?","o":["Removing a patient's meal tray","Transporting a patient in a wheelchair","Taking a patient's vital signs","Suctioning oral or tracheal secretions"],"a":3,"en":"Suctioning oral or tracheal secretions exposes the nurse to splashes and secretions, so the full set is needed. The other tasks need minimal or no PPE.","ar":"شفط الإفرازات الفموية أو الرغامية بيعرّض الممرض لرزاز وإفرازات، فمحتاج الطقم الكامل. باقي المهام محتاجة حماية بسيطة أو مفيش."},{"l":"03","sl":4,"q":"Which practice belongs to the safe use of PPE?","o":["Change gloves when they are torn or heavily contaminated","Bring gloved hands close to the face to check the fit","Touch as many surfaces as possible to test the gloves","Adjust the mask by touching its outer surface"],"a":0,"en":"Safe use includes keeping gloved hands away from the face, avoiding touching or adjusting other PPE, and changing gloves when torn or heavily contaminated.","ar":"الاستخدام الآمن: تبعد الإيد المت جوانتي عن الوش، متلمسش أو تظبط باقي الـPPE، وتغيّر الجوانتي لو اتقطع أو اتلوث بشدة."},{"l":"03","sl":5,"q":"In the donning sequence for surgical asepsis, which item is put on first?","o":["Gown or apron","Cap or hat","Sterile gloves","Mask or respirator"],"a":1,"en":"Surgical asepsis order: cap or surgical hat, mask, goggles or face shield, gown or apron, then gloves.","ar":"ترتيب السيرجيكال أسيبسس: الكاب أو الطاقية، الماسك، النظارة أو واقي الوش، الجاون، وأخيراً الجوانتي."},{"l":"03","sl":5,"q":"In the donning sequence for medical asepsis, the order starts with:","o":["Mask or respirator","Cap or hat","Gown or apron","Sterile gloves"],"a":2,"en":"Medical asepsis order: gown or apron, cap or surgical hat, mask, goggles or face shield, then gloves — the gown comes before the cap.","ar":"ترتيب الميديكال أسيبسس: الجاون أو الأبرون، الكاب، الماسك، النظارة، ثم الجوانتي — الجاون قبل الكاب."},{"l":"03","sl":9,"q":"After putting on a respirator, how does the nurse perform the fit check?","o":["Check in the mirror that the mask covers the chin and mouth","Breathe normally and feel for air moving over the cheeks","Pull both straps as tight as possible and press the mask to the face","Inhale: the respirator collapses; exhale: no air leaks at the edges"],"a":3,"en":"On inhalation the respirator should collapse; on exhalation air should not leak out around the edges of the mask.","ar":"عند الشهيق الماسك لازم ينضغط لجوه، وعند الزفير مفيش هوا يسرّب من حواف الماسك."},{"l":"03","sl":13,"q":"What is the correct sequence for removing PPE?","o":["Gloves, goggles, gown, mask, cap","Gown, gloves, goggles, mask, cap","Mask, gloves, gown, goggles, cap","Gloves, gown, mask, goggles, cap"],"a":0,"en":"Removal order: gloves first, then face shield or goggles, then the gown, then the mask or respirator, and the cap last.","ar":"ترتيب الخلع: الجوانتي أولاً، بعده النظارة أو واقي الوش، ثم الجاون، ثم الماسك، والكاب آخر حاجة."},{"l":"03","sl":15,"q":"Before removing the gloves, what must the nurse do if an impervious gown was tied in front at the waistline?","o":["Put on a second pair of gloves over the first","Untie the waist strings before removing the gloves","Ask a colleague to untie the gown after the gloves are off","Remove the gown completely before touching the gloves"],"a":1,"en":"The lecture states: if an impervious gown has been tied in front at the waistline, untie the waist strings before removing gloves.","ar":"المحاضرة بتقول: لو الجاون غير المنفذ مربوط من قدام عند الوسط، فك الرباط قبل ما تشيل الجوانتي."},{"l":"03","sl":17,"q":"Why is protective eyewear removed by handling the headband or ear pieces?","o":["Because the lenses break easily when touched","Because the headband is the only sterile part","Because the outside of the goggles is contaminated","Because it keeps the glasses from fogging"],"a":2,"en":"The outside of goggles or a face shield is contaminated, so it is handled by the headband or ear pieces and placed in the cleaning receptacle or waste.","ar":"الجزء الخارجي للنظارة أو واقي الوش ملوث، فبيتمسك من الشريط أو الأطراف الجانبية، وبعدها يتحط في مكان التنظيف أو الزبالة."},{"l":"04","sl":1,"q":"When opening the sterile glove package, the inner package is opened while touching:","o":["Only the inner surface of the wrapper","The centre of the paper wrapper","Any part of the wrapper at all","Only the outer edges of the wrapper"],"a":3,"en":"The paper wrapper is placed on a clean, dry, flat surface and the inner package is opened touching only the outer edges.","ar":"الورقة بتتحط على سطح نضيف وناشف ومستوي، والعلبة الداخلية بتتفتح من الحواف الخارجية بس."},{"l":"04","sl":2,"q":"Why does the nurse grasp only the folded inner surface of the glove for the dominant hand?","o":["To keep the outer surface sterile","To stop the glove from sliding off the hand","To make the glove easier to unfold","To save time while putting the glove on"],"a":0,"en":"The non-dominant hand holds the folded inner portion only, so the sterile outer portion of the glove stays uncontaminated.","ar":"الإيد غير المسيطرة بتمسك الجزء الداخلي المطوي بس، عشان السطح الخارجي المعقم يفضل سليم."},{"l":"04","sl":3,"q":"How is the dominant hand inserted into the first sterile glove?","o":["With the thumb pointing outward","Palm side up","After the cuff is folded back","Palm side down"],"a":1,"en":"Lift the glove and insert the dominant hand into it, palm side up.","ar":"ترفع الجوانتي وتدخل الإيد المسيطرة فيه والراحة لأعلى."},{"l":"04","sl":4,"q":"When the cuff of the first glove is pulled down, the nurse touches:","o":["Only the outer sterile surface","The edge of the sterile field","Only the inner surface of the glove","The patient's skin around the wrist"],"a":2,"en":"The cuff is pulled down touching only the inner surface, and the outside of the glove must not touch a nonsterile surface.","ar":"الكف بيتسحب من الداخل بس، وممنوع السطح الخارجي للجوانتي يلمس أي سطح غير معقم."},{"l":"04","sl":4,"q":"To put on the second glove, the nurse inserts:","o":["The thumb of the gloved hand into the inner cuff","Both hands into the paper wrapper at once","The ungloved hand under the sterile drape","Four fingers into the sterile outer cuff"],"a":3,"en":"The four fingers of the dominant gloved hand go into the sterile outer cuff of the other glove, with the thumb pulled back out of the way.","ar":"أربع صوابع الإيد المسيطرة المت جوانتي بتدخل تحت الكف الخارجي المعقم للجوانتي التاني، والإبهام يتشال لجنب."},{"l":"04","sl":6,"q":"How are the gloves adjusted at the end of the open method?","o":["Touching only sterile areas with other sterile areas","Touching the cuffs with the bare wrist","Pulling each finger by its tip with the other gloved hand","Adjusting them after touching the patient's bed"],"a":0,"en":"Adjust the gloves on both hands if needed, touching only sterile areas with other sterile areas.","ar":"لو محتاج تظبط الجوانتي في الإيدين، تلمس المناطق المعقمة بمناطق معقمة بس."},{"l":"04","sl":7,"q":"When removing soiled gloves, the first glove is removed by:","o":["Grasping the inside of the cuff with the bare hand","Grasping the outside near the cuff, pulling it off","Pulling each finger off the glove separately","Cutting the cuff open with a pair of scissors"],"a":1,"en":"The dominant hand grasps the opposite glove near the cuff on the outside exposed area and pulls it off, inverting it so the contaminated area stays inside.","ar":"الإيد المسيطرة بتمسك الجوانتي التاني من ناحية الكف من الخارج وتسحبه، وهو بيتقلب فالمكان الملوث يفضل جوه."},{"l":"04","sl":8,"q":"At the end of glove removal, where is the first glove?","o":["Placed back on the sterile field","Turned back onto the hand","Secured inside the second glove","Dropped straight into the waste bin"],"a":2,"en":"The remaining glove is pulled off over the first glove, securing the first glove inside the second, with the contaminated area inside.","ar":"الجوانتي المتبقي بيتسحب فوق الأول، فأول جوانتي يبقى جوه التاني، والمكان الملوث على الداخل."},{"l":"09","sl":3,"q":"Which route delivers the medication into the dermis?","o":["Intramuscular","Subcutaneous","Intravenous","Intradermal"],"a":3,"en":"Intradermal (ID) goes into the dermis, subcutaneous (SC) into the subcutaneous layer, IM into muscle and IV into a vein.","ar":"الـID في الأدمة، والـSC في الطبقة تحت الجلد، والـIM في العضلة، والـIV في الوريد."},{"l":"09","sl":6,"q":"How does the gauge number relate to the needle?","o":["A small gauge number means a large needle diameter","Gauge measures the length of the needle, not its diameter","Gauge is the same for every route of injection","A small gauge number means a small needle diameter"],"a":0,"en":"Gauge designates the diameter: a small gauge number means a large diameter. Viscosity of the solution guides the choice.","ar":"الجيج هو القطر: رقم صغير = قطر كبير. ولزوجة المحلول هي اللي بتحدد اختيار الجيج."},{"l":"09","sl":12,"q":"Which site is used most frequently for tuberculin testing?","o":["The upper chest","The left ventral forearm","The right ventral forearm","The upper back over the scapulae"],"a":1,"en":"The left ventral forearm is most often used for tuberculin testing; the right ventral forearm, upper chest and upper back are for allergy testing.","ar":"الساعد البطني الشمال أكتر مكان لاختبار التوبركلين، أما اليمين والصدر العلوي والظهر العلوي فاختبارات الحساسية."},{"l":"09","sl":13,"q":"Why is aspiration avoided during an intradermal injection?","o":["Aspiration would push the drug into the muscle","Aspiration makes the bleb larger than normal","The dermis is relatively without blood vessels","The needle is too short to reach any vessel"],"a":2,"en":"Do not aspirate, because the dermis is relatively without vessels. If the patient is worried, stop and explore the concern.","ar":"ممنوع الشفط لأن الأدمة تقريباً من غير أوعية دموية. ولو المريض قلق، تقف وتناقشه في قلقه."},{"l":"09","sl":24,"q":"At what angle is the needle inserted for an intradermal injection?","o":["45 to 90 degrees","30 to 45 degrees","90 degrees","5 to 15 degrees"],"a":3,"en":"The syringe is held at 5 to 15 degrees with the bevel up, and the needle goes in about 1/4 inch with the whole bevel under the skin.","ar":"السرنجة بزاوية ٥–١٥ درجة والشفرة لأعلى، والإبرة تدخل حوالي ربع بوصة والشفرة كلها تحت الجلد."},{"l":"09","sl":25,"q":"What confirms that the medication has reached the dermis during an ID injection?","o":["A small weal or bleb of 6 to 10 mm appears","The skin around the site becomes pale and cold","The patient reports numbness around the site","Blood returns when the plunger is pulled back"],"a":0,"en":"A weal or bleb 6 to 10 mm in diameter shows the medication is in the dermis.","ar":"ظهور انتفاخ صغير (ويل أو بليب) بقطر ٦–١٠ مم معناه إن الدواء في الأدمة."},{"l":"09","sl":26,"q":"What should the nurse do with the injection site after an intradermal injection?","o":["Massage it firmly so that absorption is faster","Not massage it, so the solution does not spread deeper","Apply a warm compress over the site for five minutes","Rub the site with an alcohol swab and let it dry"],"a":1,"en":"Do not massage the area: massaging may spread the solution into the underlying subcutaneous tissue.","ar":"ممنوع تدليك المكان، لأن التدليك بينشر المحلول في الأنسجة تحت الجلد."},{"l":"09","sl":30,"q":"A tuberculin skin test is read as negative when the induration measures:","o":["10 mm or more in diameter","5 mm or more in diameter","2 mm or less in diameter","15 mm or more in diameter"],"a":2,"en":"Reading is at 48 to 72 hours: 2 mm or less is negative; in a healthy person 15 mm is positive, 10 mm is positive, and even 5 mm may be positive in some immunocompromised patients.","ar":"القراءة بعد ٤٨–٧٢ ساعة: ٢ مم أو أقل سالب، والشخص السليم ١٥ مم موجب، و١٠ مم موجب، وحتى ٥ مم قد تكون موجبة في بعض حالات نقص المناعة."},{"l":"09","sl":43,"q":"Which angle is best for a subcutaneous injection in a patient with little subcutaneous tissue?","o":["5 degrees","90 degrees","15 degrees","45 degrees"],"a":3,"en":"SC injections go at 45 to 90 degrees; 45 degrees is best when the patient has little subcutaneous tissue, and 90 when tissue is abundant.","ar":"الحقن تحت الجلد بزاوية ٤٥–٩٠ درجة؛ ٤٥ أفضل لو النسيج تحت الجلد قليل، و٩٠ لو النسيج وفير."},{"l":"11","sl":7,"q":"Why should a vial of medication not be shaken?","o":["Bubbles form and spoil accurate measurement","Shaking changes the chemical structure of the drug","Shaking makes the rubber stopper leak","Shaking wastes the rest of the medication in the vial"],"a":0,"en":"Roll or rotate the vial between the palms: the rolling motion mixes and disperses the medication, while shaking causes bubbles that spoil accurate measurement.","ar":"الفيال بيتلف بين الراحتين: الحركة الدائرية بتخلط الدواء وتوزعه، أما الرج بيعمل فقاعات وبيخرّب القياس الدقيق."},{"l":"11","sl":8,"q":"Where is the air injected when preparing a vial?","o":["After the medication has been withdrawn","Into the air space, not into the solution","Directly into the solution to mix it","Into the rubber stopper to lubricate it"],"a":1,"en":"The needle goes through the stopper into the air space, not the solution, and the air is injected there.","ar":"الإبرة بتدخل من السدادة للمساحة الهوائية مش للمحلول، والهوا بيتحقن هناك."},{"l":"11","sl":8,"q":"Why is air injected into the vial before withdrawing the dose?","o":["It makes the medication absorb faster","It stops the needle from bending at the hub","It prevents negative pressure inside the vial","It sterilises the inside of the vial"],"a":2,"en":"Air equal to the dose is injected so no negative pressure forms inside the vial, which allows easy withdrawal.","ar":"بيتحقن هوا بمقدار الجرعة عشان مايتكوّنش ضغط سالب جوه الفيال، فيبقى السحب سهل."},{"l":"11","sl":11,"q":"How is the needle covered after withdrawing medication from a vial?","o":["It is left uncovered until injection","By holding the cap and pushing the needle into it","By recapping with both hands","With a one-handed technique"],"a":3,"en":"Cover the needle with its guard using the one-handed technique to reduce the risk of needle-stick injury.","ar":"الإبرة بتتغطى بالغطاء بتقنية الإيد الواحدة، لتقليل خطر وخز الإبرة."},{"l":"11","sl":15,"q":"Before breaking the neck of an ampoule, the nurse should:","o":["Flick the stem, then wrap the neck in gauze","Shake the ampoule hard, then break it with bare fingers","Cool the ampoule in water, then snap the neck","Insert the needle first, then break the neck"],"a":0,"en":"Flick the upper stem several times with a fingernail, then wrap a sterile gauze pad or alcohol wipe around the neck and break it with an outward snapping motion.","ar":"بتنقر على العنق العلوي عدة مرات بالظفر، وبعدها تلف العنق بشاش معقم أو مسحة كحول وتكسره بحركة لبرّه."},{"l":"11","sl":16,"q":"Why must the needle not touch the glass rim of the ampoule?","o":["The rim is too hot to touch with the needle","The glass rim contaminates the needle","The needle may bend against the glass rim","The medication would leak out of the ampoule"],"a":1,"en":"Contact between the needle and the ampoule's glass rim contaminates the needle, so the needle stays in the solution.","ar":"لمس الإبرة لحافة الزجاج بيلوثها، فالإبرة تفضل جوه المحلول."},{"l":"11","sl":17,"q":"After withdrawing from an ampoule with a filter needle, the nurse must:","o":["Flush the filter needle with saline","Recap the filter needle and keep it for later","Change the needle before giving the injection","Keep the same filter needle for the injection"],"a":2,"en":"A filter needle traps glass particles and should not be used for injection, so the needle is changed after withdrawal.","ar":"إبرة الفلتر بتحجز جزيئات الزجاج ومينفعش تُستخدم في الحقن، فبيتم تغيير الإبرة بعد السحب."},{"l":"11","sl":22,"q":"When drawing up two medications, why is the needle kept out of the solution in Vial A while injecting air?","o":["So Vial A stays under pressure for the next dose","So the needle stays sharp for Vial B","So the dose from Vial A can be measured first","So none of Vial A gets into Vial B"],"a":3,"en":"The same needle will withdraw from Vial B, so it must not carry medication from Vial A into it.","ar":"نفس الإبرة هتسحب من الفيال B، فلازم مايكونش عليها دواء من الفيال A ينقله."},{"l":"12","sl":3,"q":"An intramuscular injection is given:","o":["Into a muscle at 90 degrees to the skin","Into the dermis at a 15 degree angle to the skin","Into the subcutaneous tissue at a 45 degree angle","Into a vein at any convenient angle"],"a":0,"en":"IM is injection into the body of a muscle at a 90 degree angle; the vascularity of muscle gives rapid absorption.","ar":"الحقن العضلي جوه العضلة بزاوية ٩٠ درجة، ووعائية العضلة بتدي امتصاص سريع."},{"l":"12","sl":5,"q":"In a well-developed adult muscle, what volume can be given by the IM route?","o":["Up to 10 ml","Up to 4 ml","Up to 0.5 ml","Up to 1 ml"],"a":1,"en":"Larger volumes can be given IM than SC — up to 4 ml in a well-developed adult muscle.","ar":"العضلي بيستحمل حجم أكبر من تحت الجلد: لحد ٤ مل في عضلة بالغ متطورة."},{"l":"12","sl":7,"q":"Which of these is a contraindication to an IM injection?","o":["A patient who is unconscious","A patient who cannot take oral drugs","Circulatory shock","A patient after oral surgery"],"a":2,"en":"Contraindications are muscle atrophy, circulatory shock, coagulation disorders and reduced blood flow. Being unconscious or unable to take oral drugs are reasons to choose IM.","ar":"الممنوعات: ضمور العضلة، الصدمة الدورية، اضطرابات التجلط، وضعف تدفق الدم. أما المريض الفاقد للوعي أو اللي ماياخدش بالفم فدي أسباب لاختيار العضلي."},{"l":"12","sl":13,"q":"What is the main disadvantage of the dorsogluteal site?","o":["It cannot be used in adult patients at all","It is painful only when given to children","It is too superficial for large volumes","Risk to the sciatic nerve and major vessels"],"a":3,"en":"The dorsogluteal site is the upper outer quadrant of the buttock, but it carries risk of injury to the sciatic nerve and major vessels.","ar":"الدورسوجلوتيال هو الربع العلوي الخارجي من الأرداف، بس فيه خطر إصابة العصب الوركي والأوعية الكبيرة."},{"l":"12","sl":16,"q":"How is the ventrogluteal site located?","o":["Thumb to the groin, index on the ASIS, middle finger on the crest","Place four fingers below the acromion and inject three finger widths lower","Inject in the middle third of the anterior aspect of the thigh","Divide the buttock into four quadrants and inject the upper outer one"],"a":0,"en":"Point the thumb toward the patient's groin, the index finger over the anterior superior iliac spine, extend the middle finger along the iliac crest, and inject in the centre of the V formed by index and middle fingers.","ar":"الإبهام ناحية أربية المريض، والسبابة على الشوكة الحرقفية الأمامية العلوية، والوسطى ممتدة على الحرف الحرقفي، والحقن في وسط حرف الـV اللي بيتكوّن من السبابة والوسطى."},{"l":"12","sl":20,"q":"Which IM site is preferred for infants and children below 5 years?","o":["Deltoid site of the arm","Vastus lateralis site","Ventrogluteal site","Dorsogluteal site"],"a":1,"en":"Vastus lateralis is preferred for infants and children under 5 years; its small nerve endings cause discomfort after injection.","ar":"الفاستس لاتيراليس هو المفضل للأطفال أقل من ٥ سنين، ونهاياته العصبية الصغيرة بتسبب انزعاج بعد الحقن."},{"l":"12","sl":33,"q":"While aspirating during an IM injection, blood appears in the syringe. What should the nurse do?","o":["Pull the plunger back harder to confirm it, then inject","Continue and inject the medicine slowly to reduce the risk","Remove the needle, discard the drug, inject on the other side","Inject at a shallower angle in the same site again"],"a":2,"en":"If blood comes back, remove the needle immediately; dispose of syringe and medicine, get more medication in a new syringe, and give the second injection on the other side.","ar":"لو رجع دم، تسحب الإبرة فوراً وتتخلص من السرنجة والدواء، وتاخد دواء جديد في سرنجة جديدة، والحقنة التانية في الناحية التانية."},{"l":"12","sl":35,"q":"What is the benefit of using the Z-track technique for an IM injection?","o":["It makes the injection quicker to give","It removes the need to aspirate before injecting","It allows volumes larger than 4 ml to be given","The full dose is given and pigmentation is avoided"],"a":3,"en":"With Z-track the needle still goes in at 90 degrees; the benefit is that the patient gets the full dose and pigmentation of the skin after the injection is avoided.","ar":"في الزد-تراك الإبرة بتدخل برضه بزاوية ٩٠ درجة، والفايدة إن المريض ياخد الجرعة كاملة وتتجنب تصبغ الجلد بعد الحقن."}];
+</script>
+<script>
+(function(){
+  "use strict";
+  var D = window.DATA || [];
+  var LEC_ORDER = ["01","02","03","04","09","11","12"];
+  var LEC_NAME = {
+    "01":"غسل الإيد الروتيني",
+    "02":"الغسل الجراحي",
+    "03":"PPE",
+    "04":"الجوانتي المعقّم",
+    "09":"ID و SC",
+    "11":"الفيال والأمبول",
+    "12":"IM"
+  };
+  var LEC_FULL = {
+    "01":"01 - Routine Hand Washing",
+    "02":"02 - Surgical Hand Washing",
+    "03":"03 - PPE",
+    "04":"04 - Sterile Gloves",
+    "09":"09 - ID and SC Injections",
+    "11":"11 - Vial and Ampoule",
+    "12":"12 - IM Injection"
+  };
+  var LETTERS = ["A","B","C","D"];
+
+  var state = { items: [], answers: {}, idx: 0, startedAt: 0, shuffle: true, filter: "all" };
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function shuffleArr(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function pct(a,b){ return b ? Math.round(a*100/b) : 0; }
+
+  /* ---------- theme ---------- */
+  var root = document.documentElement;
+  function setTheme(t){
+    root.setAttribute("data-theme", t);
+    var dark = t !== "light";
+    $("themeIcon").textContent = dark ? "🌙" : "☀️";
+    $("themeTxt").textContent = dark ? "وضع نايت" : "وضع نهاري";
+    var m = document.querySelector('meta[name="theme-color"]');
+    if(m) m.setAttribute("content", dark ? "#050d1c" : "#f2f5fb");
+    try{ localStorage.setItem("qp-theme", t); }catch(e){}
+  }
+  (function initTheme(){
+    var t = null;
+    try{ t = localStorage.getItem("qp-theme"); }catch(e){}
+    if(!t) t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
+    setTheme(t);
+  })();
+  $("themeBtn").addEventListener("click", function(){
+    setTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light");
+  });
+
+  /* ---------- start screen ---------- */
+  function counts(){
+    var c = {}, i;
+    for(i=0;i<LEC_ORDER.length;i++) c[LEC_ORDER[i]] = 0;
+    for(i=0;i<D.length;i++){ c[D[i].l] = (c[D[i].l]||0)+1; }
+    return c;
+  }
+  (function renderChips(){
+    var c = counts(), html = "";
+    for(var i=0;i<LEC_ORDER.length;i++){
+      var k = LEC_ORDER[i];
+      if(!c[k]) continue;
+      html += '<div class="chip"><span class="n">'+c[k]+'</span><span>'+LEC_NAME[k]+'</span></div>';
+    }
+    $("chips").innerHTML = html;
+    $("totalLbl").textContent = D.length + " سؤال";
+  })();
+
+  var sw = $("swShuffle");
+  function toggleShuffle(){
+    state.shuffle = !state.shuffle;
+    sw.classList.toggle("on", state.shuffle);
+    sw.setAttribute("aria-checked", state.shuffle ? "true" : "false");
+  }
+  sw.addEventListener("click", toggleShuffle);
+  sw.addEventListener("keydown", function(e){ if(e.key===" "||e.key==="Enter"){ e.preventDefault(); toggleShuffle(); } });
+
+  /* ---------- build / start ---------- */
+  function buildItems(){
+    var base = [];
+    for(var i=0;i<D.length;i++) base.push(i);
+    if(state.shuffle) shuffleArr(base);
+    state.items = base.map(function(qi){
+      var order = [0,1,2,3];
+      if(state.shuffle) shuffleArr(order);
+      var correct = order.indexOf(D[qi].a);
+      return { qi: qi, order: order, correct: correct };
+    });
+  }
+
+  function start(){
+    buildItems();
+    state.answers = {};
+    state.idx = 0;
+    state.startedAt = Date.now();
+    $("screenStart").classList.add("hide");
+    $("screenResult").classList.add("hide");
+    $("screenReview").classList.add("hide");
+    $("screenQuiz").classList.remove("hide");
+    renderQ();
+    window.scrollTo(0,0);
+  }
+
+  function renderQ(){
+    var it = state.items[state.idx], q = D[it.qi];
+    $("qPos").textContent = "السؤال " + (state.idx+1) + " / " + state.items.length;
+    var answered = Object.keys(state.answers).length;
+    $("qAnswered").textContent = answered + " متجاوب";
+    $("bar").style.width = (answered / state.items.length * 100) + "%";
+
+    $("qLec").textContent = LEC_FULL[q.l] || LEC_NAME[q.l];
+    $("qSlide").textContent = "سلايد " + q.sl;
+    $("qText").innerHTML = q.q;
+    if(q.note){ $("qText").innerHTML += '<div class="qnote">'+q.note+'</div>'; }
+
+    var cur = state.answers[it.qi];
+    var html = "";
+    for(var d=0; d<4; d++){
+      var oi = it.order[d];
+      html += '<button class="opt'+(cur===d?' sel':'')+'" data-d="'+d+'" type="button">'
+            + '<span class="k">'+LETTERS[d]+'</span><span class="t">'+esc(q.o[oi])+'</span></button>';
+    }
+    $("qOpts").innerHTML = html;
+
+    $("prevBtn").disabled = state.idx === 0;
+    var last = state.idx === state.items.length - 1;
+    $("nextBtn").textContent = last ? "إنهاء الكويز" : "التالي";
+    $("nextBtn").disabled = false;
+  }
+
+  $("qOpts").addEventListener("click", function(e){
+    var b = e.target.closest(".opt");
+    if(!b) return;
+    var d = parseInt(b.getAttribute("data-d"),10);
+    state.answers[state.items[state.idx].qi] = d;
+    var opts = $("qOpts").querySelectorAll(".opt");
+    for(var i=0;i<opts.length;i++) opts[i].classList.toggle("sel", opts[i] === b);
+    $("qAnswered").textContent = Object.keys(state.answers).length + " متجاوب";
+    $("bar").style.width = (Object.keys(state.answers).length / state.items.length * 100) + "%";
+  });
+
+  $("prevBtn").addEventListener("click", function(){
+    if(state.idx>0){ state.idx--; renderQ(); window.scrollTo(0,0); }
+  });
+  $("nextBtn").addEventListener("click", function(){
+    if(state.idx < state.items.length - 1){ state.idx++; renderQ(); window.scrollTo(0,0); }
+    else { finish(); }
+  });
+
+  document.addEventListener("keydown", function(e){
+    if($("screenQuiz").classList.contains("hide")) return;
+    var k = e.key.toLowerCase();
+    if(k==="arrowleft"||k==="arrowup"){ if(state.idx>0){ state.idx--; renderQ(); } }
+    else if(k==="arrowright"||k==="arrowdown"){ if(state.idx<state.items.length-1){ state.idx++; renderQ(); } }
+    else {
+      var m = {a:0,b:1,c:2,d:3,"1":0,"2":1,"3":2,"4":3}[k];
+      if(m!==undefined){
+        var b = $("qOpts").querySelector('.opt[data-d="'+m+'"]');
+        if(b) b.click();
+      }
+    }
+  });
+
+  /* ---------- finish ---------- */
+  function finish(){
+    var total = state.items.length, ok=0, bad=0, na=0;
+    var byLec = {};
+    for(var i=0;i<LEC_ORDER.length;i++) byLec[LEC_ORDER[i]] = {n:0, ok:0};
+
+    state.items.forEach(function(it){
+      var q = D[it.qi], a = state.answers[it.qi];
+      byLec[q.l].n++;
+      if(a===undefined) na++;
+      else if(a===it.correct){ ok++; byLec[q.l].ok++; }
+      else bad++;
+    });
+
+    var p = pct(ok,total);
+    $("pct").textContent = p + "%";
+    $("scoreLine").textContent = ok + " من " + total;
+    $("sOk").textContent = ok;
+    $("sBad").textContent = bad;
+    $("sNa").textContent = na;
+
+    var secs = Math.max(1, Math.round((Date.now()-state.startedAt)/1000));
+    var mm = Math.floor(secs/60), ss = secs%60;
+    $("timeLbl").textContent = "الوقت " + mm + ":" + (ss<10?"0":"") + ss;
+    $("resSub").textContent = "د. محمد عمر — " + total + " سؤال من " + LEC_ORDER.filter(function(k){return byLec[k].n;}).length + " محاضرات";
+
+    var circ = 2*Math.PI*52;
+    var fg = $("ringFg");
+    var target = circ*(1-p/100);
+    fg.setAttribute("stroke-dasharray", circ.toFixed(1));
+    fg.setAttribute("stroke-dashoffset", circ.toFixed(1));
+    var t0 = null;
+    (function step(ts){
+      if(t0===null) t0 = ts;
+      var k = Math.min(1, (ts-t0)/900);
+      var e = 1 - Math.pow(1-k, 3);
+      fg.setAttribute("stroke-dashoffset", (circ - (circ-target)*e).toFixed(1));
+      if(k<1) requestAnimationFrame(step);
+    })(performance.now ? performance.now() : Date.now());
+
+    var bhtml = "";
+    var weakest = null;
+    LEC_ORDER.forEach(function(k){
+      var s = byLec[k];
+      if(!s.n) return;
+      var lp = pct(s.ok, s.n);
+      var cls = lp >= 75 ? "" : (lp >= 50 ? " warn" : " bad");
+      if(!weakest || lp < weakest.p) weakest = {k:k, p:lp, n:s.n, ok:s.ok};
+      bhtml += '<div class="lecrow'+cls+'"><div class="t"><b>'+LEC_NAME[k]+'</b><span>'+s.ok+' / '+s.n+' — '+lp+'%</span></div>'
+             + '<div class="track"><i style="width:'+lp+'%"></i></div></div>';
+    });
+    $("lecBreak").innerHTML = bhtml;
+
+    var band = p>=85 ? "مستواك ثابت في العملي." : p>=70 ? "كويس، بس فيه محاضرات محتاجة تثبيت." : p>=50 ? "محتاج مراجعة جدية قبل الامتحان." : "المحتاج شغل حقيقي على المحاضرات دي.";
+    var v = "", vcls = "verdict";
+    if(weakest && weakest.p < 75){
+      v = "<b>أضعف نقطة عندك: "+LEC_NAME[weakest.k]+"</b> ("+weakest.ok+" من "+weakest.n+").<br>"
+        + "ارجع لمحاضرة «"+LEC_FULL[weakest.k]+"» وسلايداتها، وبعدها أعد الكويز وشوف النسبة اتغيرت إزاي. "+band;
+      vcls += weakest.p < 50 ? " weak" : "";
+    } else {
+      v = "<b>مفيش محاضرة ضعيفة في التشغيلة دي.</b><br>" + band + " جرّب الترتيب العشوائي تاني عشان تتأكد إنها مش حفظ.";
+      vcls += " good";
+    }
+    var ver = $("verdict");
+    ver.className = vcls;
+    ver.innerHTML = v;
+
+    $("screenQuiz").classList.add("hide");
+    $("screenResult").classList.remove("hide");
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- review ---------- */
+  function statusOf(it){
+    var a = state.answers[it.qi];
+    if(a===undefined) return "na";
+    return a===it.correct ? "ok" : "bad";
+  }
+
+  function renderReview(){
+    var html = "";
+    state.items.forEach(function(it, n){
+      var st = statusOf(it);
+      if(state.filter !== "all" && state.filter !== st) return;
+      var q = D[it.qi], a = state.answers[it.qi];
+      html += '<div class="rev '+st+'">';
+      html += '<div class="h"><span class="num">'+(n+1)+'</span>'
+            + '<span class="tag lec">'+LEC_FULL[q.l]+'</span>'
+            + '<span class="tag slide">سلايد '+q.sl+'</span></div>';
+      html += '<p class="qq">'+q.q+'</p>';
+      if(st==="bad" && a!==undefined){
+        html += '<div class="ans wrong"><span class="k">✕</span><span>'+esc(q.o[it.order[a]])+'</span></div>';
+      }
+      html += '<div class="ans right"><span class="k">✓</span><span>'+esc(q.o[q.a])+'</span></div>';
+      if(st==="na") html += '<div class="ans" style="background:rgba(255,200,97,.10);border-color:rgba(255,200,97,.28)"><span class="k" style="background:var(--warn);color:#2b1d00">?</span><span>سيبت السؤال ده فاضي</span></div>';
+      html += '<div class="exp"><p class="en"><b>Why:</b> '+q.en+'</p><p><b>ليه:</b> '+q.ar+'</p></div>';
+      html += '</div>';
+    });
+    if(!html) html = '<div class="card" style="text-align:center;color:var(--dim)">مفيش أسئلة في الفلتر ده.</div>';
+    $("revList").innerHTML = html;
+
+    var ok=0,bad=0,na=0;
+    state.items.forEach(function(it){ var s=statusOf(it); if(s==="ok")ok++; else if(s==="bad")bad++; else na++; });
+    $("revSub").textContent = ok+" صح · "+bad+" غلط · "+na+" بدون إجابة";
+  }
+
+  $("filters").addEventListener("click", function(e){
+    var b = e.target.closest(".fbtn"); if(!b) return;
+    state.filter = b.getAttribute("data-f");
+    var all = $("filters").querySelectorAll(".fbtn");
+    for(var i=0;i<all.length;i++) all[i].classList.toggle("on", all[i]===b);
+    renderReview();
+  });
+
+  $("startBtn").addEventListener("click", start);
+  $("reviewBtn").addEventListener("click", function(){
+    state.filter = "all";
+    var all = $("filters").querySelectorAll(".fbtn");
+    for(var i=0;i<all.length;i++) all[i].classList.toggle("on", i===0);
+    renderReview();
+    $("screenResult").classList.add("hide");
+    $("screenReview").classList.remove("hide");
+    window.scrollTo(0,0);
+  });
+  $("backBtn").addEventListener("click", function(){
+    $("screenReview").classList.add("hide");
+    $("screenResult").classList.remove("hide");
+    window.scrollTo(0,0);
+  });
+  $("againBtn").addEventListener("click", start);
+})();
+
+</script>
+</body>
+</html>
