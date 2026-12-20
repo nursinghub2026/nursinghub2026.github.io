@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07132a">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="كويز ١ — العلامات الحيوية — د. منى عبد الرحمن · Quiz 1 · Vital Signs — أساسيات التمريض 1 نظري">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1120'/%3E%3Cpath d='M12 55h15l8-20 12 40 10-28 8 8h23' fill='none' stroke='%23e8c86a' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>كويز ١ — العلامات الحيوية | د. منى عبد الرحمن</title>
+<style>
+
+:root{
+  --bg0:#050e1e; --bg1:#08182f; --bg2:#061226;
+  --card:rgba(255,255,255,.055); --card2:rgba(255,255,255,.09);
+  --gold:#e8c86a; --gold2:#c9a227; --gold-soft:rgba(232,200,106,.16);
+  --line:rgba(232,200,106,.22);
+  --ink:#eef3fb; --ink2:#cfdcf0; --ink-dim:#a9b8cf;
+  --opt:rgba(255,255,255,.045); --opt-line:rgba(255,255,255,.11);
+  --ok:#4fd6a4; --bad:#ff7b8a;
+  --radius:20px;
+  --shadow:0 18px 45px rgba(0,0,0,.38);
+}
+html[data-theme="day"]{
+  --bg0:#f6f7fb; --bg1:#eef2f9; --bg2:#e8eef8;
+  --card:rgba(255,255,255,.85); --card2:#ffffff;
+  --gold:#9a7314; --gold2:#7d5c0a; --gold-soft:rgba(154,115,20,.12);
+  --line:rgba(154,115,20,.28);
+  --ink:#12203a; --ink2:#25364f; --ink-dim:#5b6b82;
+  --opt:rgba(18,32,58,.035); --opt-line:rgba(18,32,58,.14);
+  --ok:#0f8f68; --bad:#c2384a;
+  --shadow:0 14px 34px rgba(18,32,58,.12);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 700px at 85% -10%, rgba(232,200,106,.13), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, rgba(70,130,220,.18), transparent 60%),
+    linear-gradient(170deg, var(--bg0) 0%, var(--bg1) 45%, var(--bg2) 100%);
+  background-attachment:scroll;
+  padding:16px 13px 36px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+html[data-theme="day"] body{
+  background:
+    radial-gradient(1000px 600px at 85% -10%, rgba(154,115,20,.10), transparent 60%),
+    linear-gradient(170deg, var(--bg0), var(--bg1) 60%, var(--bg2));
+}
+.wrap{max-width:640px;margin:0 auto}
+.card{
+  background:linear-gradient(160deg, var(--card2), var(--card));
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  backdrop-filter:blur(16px) saturate(130%);
+  -webkit-backdrop-filter:blur(16px) saturate(130%);
+  box-shadow:var(--shadow);
+  padding:18px 16px;margin-bottom:14px;
+}
+.brand{text-align:center;margin:6px 0 16px;position:relative}
+.brand .kicker{font-size:11.5px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+.brand h1{margin:7px 0 5px;font-size:23px;font-weight:800;letter-spacing:-.2px;
+  background:linear-gradient(95deg,#fff6dc,var(--gold) 45%,var(--gold2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="day"] .brand h1{background:none;-webkit-text-fill-color:initial;color:var(--gold)}
+.brand p{margin:0;color:var(--ink-dim);font-size:13px}
+.theme{position:absolute;top:-4px;left:0;border:1px solid var(--line);background:var(--card);
+  color:var(--ink-dim);border-radius:99px;padding:6px 11px;font:inherit;font-size:12px;font-weight:700}
+.intro{font-size:14.5px;color:var(--ink2);margin:0 0 4px}
+.intro b{color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{
+  flex:1 1 30%;min-height:64px;padding:9px 10px;border-radius:15px;
+  background:var(--opt);border:1px solid var(--opt-line);color:var(--ink-dim);
+  font:inherit;font-size:13px;font-weight:700;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:3px;cursor:pointer;transition:.16s
+}
+.chip small{font-size:11px;opacity:.8;font-weight:500}
+.chip.on{background:linear-gradient(160deg,rgba(232,200,106,.26),rgba(232,200,106,.09));
+  border-color:rgba(232,200,106,.6);color:var(--ink);box-shadow:0 8px 20px rgba(232,200,106,.15)}
+html[data-theme="day"] .chip.on{color:#3d2c02}
+.btn{
+  width:100%;min-height:54px;border:0;border-radius:16px;font:inherit;font-size:17px;font-weight:800;
+  background:linear-gradient(160deg,#f4dc9a,var(--gold) 40%,var(--gold2));color:#22190a;
+  box-shadow:0 14px 30px rgba(232,200,106,.22);cursor:pointer;transition:.16s;margin-top:14px
+}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--opt);color:var(--ink);border:1px solid var(--opt-line);box-shadow:none}
+.btn[disabled]{opacity:.45;box-shadow:none}
+.note{font-size:12.5px;color:var(--ink-dim);margin:12px 0 0;padding:11px 12px;border-radius:13px;
+  background:var(--opt);border:1px dashed var(--opt-line)}
+.note b{color:var(--gold)}
+.progress{height:7px;border-radius:99px;background:rgba(125,140,170,.22);overflow:hidden;margin-bottom:10px}
+.progress>i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .3s}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink-dim);margin-bottom:9px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 12px}
+.tag{font-size:11.5px;padding:5px 10px;border-radius:99px;font-weight:700;
+  background:var(--gold-soft);color:var(--gold);border:1px solid var(--line)}
+.tag.grey{background:var(--opt);color:var(--ink-dim);border-color:var(--opt-line)}
+.q-en{direction:ltr;text-align:left;font-size:16px;font-weight:700;color:var(--ink);margin:2px 0 10px;line-height:1.55}
+.q-ar{font-size:14px;color:var(--ink2);margin:0 0 4px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.opt{display:flex;gap:11px;align-items:flex-start;text-align:right;padding:13px;border-radius:15px;
+  cursor:pointer;font:inherit;background:var(--opt);border:1px solid var(--opt-line);color:var(--ink);
+  transition:.16s;min-height:56px;width:100%}
+.opt .mark{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;
+  font-weight:800;background:rgba(125,140,170,.18);border:1px solid var(--opt-line);color:var(--ink-dim);margin-top:2px}
+.opt .txt{flex:1;direction:ltr;text-align:left;font-size:14px;font-weight:600;color:var(--ink2);line-height:1.5}
+.opt.sel{background:linear-gradient(160deg,rgba(232,200,106,.24),rgba(232,200,106,.07));
+  border-color:rgba(232,200,106,.7);box-shadow:0 8px 22px rgba(232,200,106,.13)}
+.opt.sel .mark{background:var(--gold);color:#20180a;border-color:var(--gold)}
+.opt.ok{border-color:rgba(79,214,164,.65);background:rgba(79,214,164,.12)}
+.opt.ok .mark{background:var(--ok);color:#04241a;border-color:var(--ok)}
+.opt.bad{border-color:rgba(255,123,138,.6);background:rgba(255,123,138,.11)}
+.opt.bad .mark{background:var(--bad);color:#2b0409;border-color:var(--bad)}
+.nav{display:flex;gap:9px;margin-top:18px}
+.nav .btn{margin-top:0}
+.nav .btn.ghost{flex:0 0 34%}
+.ring{width:150px;height:150px;border-radius:50%;margin:6px auto 14px;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 50%, rgba(8,20,38,.92) 58%, transparent 59%),
+    conic-gradient(var(--gold) var(--p,0%), rgba(125,140,170,.22) 0);
+  border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.28)}
+html[data-theme="day"] .ring{background:radial-gradient(circle at 50% 50%, #fff 58%, transparent 59%),
+    conic-gradient(var(--gold) var(--p,0%), rgba(125,140,170,.22) 0)}
+.ring b{font-size:34px;font-weight:800;display:block;line-height:1.1;
+  background:linear-gradient(95deg,#fff6dc,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="day"] .ring b{background:none;-webkit-text-fill-color:initial;color:var(--gold)}
+.ring span{font-size:12px;color:var(--ink-dim)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 14px}
+.stat{padding:10px 6px;border-radius:13px;text-align:center;background:var(--opt);border:1px solid var(--opt-line)}
+.stat b{display:block;font-size:19px;font-weight:800}
+.stat span{font-size:11px;color:var(--ink-dim)}
+.stat.ok b{color:var(--ok)} .stat.bad b{color:var(--bad)} .stat.na b{color:var(--gold)}
+h2.sec{font-size:16px;margin:18px 0 10px;color:var(--gold);font-weight:800}
+.topics{display:flex;flex-direction:column;gap:9px}
+.topic{background:var(--opt);border:1px solid var(--opt-line);border-radius:14px;padding:11px 12px}
+.topic .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;font-weight:700}
+.topic .row span{color:var(--ink-dim);font-size:12px;font-weight:600}
+.tbar{height:6px;border-radius:99px;background:rgba(125,140,170,.2);overflow:hidden;margin-top:8px}
+.tbar i{display:block;height:100%;border-radius:99px}
+.tbar i.good{background:linear-gradient(90deg,#2f9d78,var(--ok))}
+.tbar i.mid{background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.tbar i.weak{background:linear-gradient(90deg,#a3313f,var(--bad))}
+.advice{font-size:13.5px;color:var(--ink2);margin:12px 0 0;padding:12px;border-radius:14px;
+  background:var(--gold-soft);border:1px solid var(--line)}
+.advice b{color:var(--gold)}
+.rev{padding:15px 14px;margin-bottom:12px;border-radius:var(--radius);background:linear-gradient(160deg,var(--card2),var(--card));
+  border:1px solid var(--line);box-shadow:var(--shadow)}
+.rev .head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.pill{font-size:11px;font-weight:800;padding:5px 10px;border-radius:99px;white-space:nowrap}
+.pill.ok{background:rgba(79,214,164,.16);color:var(--ok);border:1px solid rgba(79,214,164,.4)}
+.pill.bad{background:rgba(255,123,138,.15);color:var(--bad);border:1px solid rgba(255,123,138,.4)}
+.pill.na{background:var(--gold-soft);color:var(--gold);border:1px solid var(--line)}
+.ans{margin-top:12px;padding:12px;border-radius:14px;background:rgba(79,214,164,.08);border:1px solid rgba(79,214,164,.25)}
+.ans .lbl{font-size:11.5px;font-weight:800;color:var(--ok);margin-bottom:4px}
+.ans .val{direction:ltr;text-align:left;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.ex{margin-top:11px;padding:12px;border-radius:14px;background:var(--opt);border:1px solid var(--opt-line)}
+.ex .lbl{font-size:11.5px;font-weight:800;color:var(--gold);margin-bottom:6px}
+.ex p{margin:0 0 8px;font-size:13.5px;color:var(--ink2)}
+.ex p:last-child{margin-bottom:0}
+.ex p.en{direction:ltr;text-align:left;color:var(--ink-dim);font-size:13px}
+.src{font-size:11.5px;color:var(--ink-dim);margin-top:10px;padding-top:9px;border-top:1px dashed var(--opt-line)}
+.footer{text-align:center;font-size:11.5px;color:var(--ink-dim);margin-top:18px;opacity:.85}
+.hide{display:none!important}
+@media(max-width:380px){ .stats{grid-template-columns:repeat(2,1fr)} .brand h1{font-size:20px} }
+
+/* additions for the single-quiz pages */
+.q-sub{direction:ltr;text-align:left;font-size:14.5px;font-weight:700;color:var(--gold);
+  margin:-2px 0 10px;padding:9px 11px;border-radius:12px;background:var(--gold-soft);border:1px solid var(--line);line-height:1.5}
+.q-en{white-space:pre-line}
+ul.notes{margin:6px 0 0;padding:0 18px 0 0;font-size:12.5px;color:var(--ink-dim)}
+ul.notes li{margin:0 0 7px}
+ul.notes li:last-child{margin-bottom:0}
+.back{display:flex;gap:9px;margin-top:12px}
+.back a{flex:1;text-align:center;text-decoration:none;font-size:13px;font-weight:800;padding:12px 10px;
+  border-radius:14px;background:var(--opt);border:1px solid var(--opt-line);color:var(--ink)}
+.back a.gold{background:var(--gold-soft);border-color:var(--line);color:var(--gold)}
+.wronglist{font-size:13px;color:var(--ink2);margin-top:10px}
+.wronglist b{color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <button class="theme" id="themeBtn" type="button">☾ نايت</button>
+    <div class="kicker">FOUNDATIONS</div>
+    <h1>كويز ١ — العلامات الحيوية</h1>
+    <p>د. منى عبد الرحمن · Quiz 1 · Vital Signs</p>
+  </header>
+
+  <section class="card" id="start">
+    <p class="intro">ده كويز د. منى الأول من ورقتها على الدرايف، بالنص زي ما هو. <b>مفيش إجابة ولا تلميح وإنت بتحل</b> — التصحيح والنتيجة والتحليل والشرح في الآخر.</p>
+    <div class="note" id="startNote"></div>
+    <div class="note" style="border-style:solid"><b>ملاحظات الورقة</b><ul class="notes"><li>الورقة بتطلب خمس عوامل مؤثرة على النبض، لكن محاضرة د. منى فيها تلاتة بس: السن، والجهاز العصبي الذاتي، والأدوية. التلاتة مكتوبين ومفيش حاجة زيادة.</li><li>نص السلايد بتاع عامل الحمى فيه جملة مكسورة: “provides an way for the release of extra heat”. سايبينها زي ما هي لأن الإجابة لازم تكون نص المحاضرة.</li><li>نص السلايد بتاع وقت اليوم فيه جملة مكسورة: “The clients temperature have their maximum temperature elevation around 6 PM”. سايبها زي ما هي.</li></ul></div>
+    <button class="btn" id="go" type="button">ابدأ الكويز</button>
+  </section>
+
+  <section class="card hide" id="quiz">
+    <div class="meta"><span id="qCount"></span><span id="qDone"></span></div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="tags" id="qTags"></div>
+    <div class="q-en" id="qEn"></div>
+    <div class="q-sub hide" id="qSub"></div>
+    <div class="opts" id="qOpts"></div>
+    <div class="nav">
+      <button class="btn ghost" id="prev" type="button">السابق</button>
+      <button class="btn" id="next" type="button">التالي</button>
+    </div>
+  </section>
+
+  <section class="card hide" id="result">
+    <div class="ring" id="ring"><div style="text-align:center"><b id="pct">0%</b><span id="scoreLine"></span></div></div>
+    <div class="stats">
+      <div class="stat ok"><b id="sOk">0</b><span>صح</span></div>
+      <div class="stat bad"><b id="sBad">0</b><span>غلط</span></div>
+      <div class="stat na"><b id="sNa">0</b><span>بدون إجابة</span></div>
+      <div class="stat"><b id="sEssay">0</b><span>كتابة</span></div>
+    </div>
+    <h2 class="sec">تحليل نقاط الضعف</h2>
+    <div class="topics" id="topics"></div>
+    <div class="advice" id="advice"></div>
+    <div class="wronglist" id="wronglist"></div>
+    <button class="btn" id="showAll" type="button">شوف التصحيح كامل</button>
+    <button class="btn ghost" id="showWrong" type="button">الغلط بس</button>
+    <button class="btn ghost" id="again" type="button">ابدأ من جديد</button>
+  </section>
+
+  <div id="review"></div>
+
+  <footer class="footer">
+    <div class="back">
+      <a class="gold" href="../">كويزات د. منى</a>
+      <a href="/quiz-practical/">كل كويزات العملي</a>
+    </div>
+    <p style="margin-top:12px">الأسئلة من ورقة كويز د. منى عبد الرحمن على الدرايف — أساسيات التمريض ١ نظري. الشرح عربي/إنجليزي زي ما في الورقة.</p>
+  </footer>
+</div>
+
+<script>
+const DATA = [{"n": 2, "t": "pulse", "type": "mcq", "q": "A pulse amplitude of 3+ means", "o": ["No pulsation is felt despite extreme pressure", "Pulsation is strong and does not disappear with moderate pressure", "Pulsation is not easily felt, and slight pressure causes it to disappear", "Pulsation is easily felt, and it takes moderate pressure to cause it to disappear"], "a": 3, "ex": {"ar": "في مقياس النبض من 0 إلى 4+، الدرجة 3+ هي النبض الطبيعي: سهل الإحساس، وبيختفي بضغط متوسط. الصفر = مفيش نبض خالص، و1+ = نبض ضعيف خيطي، و4+ = نبض قوي مايختفيش بضغط متوسط.", "en": "On the 0 to 4+ scale, 3+ is the normal pulse: easy to feel and it disappears under moderate pressure. 0 is no pulse at all, 1+ is a thready weak pulse, and 4+ is bounding and cannot be obliterated."}}, {"n": 3, "t": "temp", "type": "mcq", "q": "When should the nurse take a client's temperature if the nurse wants to assess at the point of highest body temperature?", "o": ["4 a.m. and 6 a.m.", "10 a.m. and 2 p.m.", "3 p.m. and 6 p.m.", "8 p.m. and midnight"], "a": 2, "ex": {"ar": "الحرارة بتوصل قمتها من 5 لـ 7 مساءً، وأقصى ارتفاع حوالي 6 مساءً. أقل نقطة تكون حوالي 3 الفجر.", "en": "Temperature peaks from 5 to 7 PM, with the maximum elevation around 6 PM; the low point is around 3 AM."}}, {"n": 4, "t": "heat", "type": "mcq", "q": "The nurse bathes the client who has a fever with cool water. The nurse does this to increase heat loss by means of:", "o": ["Radiation", "Convection", "Condensation", "Conduction"], "a": 3, "ex": {"ar": "المية اللي على الجلد بتنقل الحرارة باللمس المباشر، وده التوصيل (conduction)، والمحاضرة بتحط الحمّام الفاتر تحت التوصيل. الإشعاع من غير لمس، والحمل بتيارات الهوا، والتكثيف مش من طرق فقد الحرارة الأربعة.", "en": "Water touching the skin takes heat straight out of the body, which is conduction. Radiation needs no contact, convection is heat carried away by moving air, and condensation is not one of the four heat loss processes."}}, {"n": 5, "t": "heat", "type": "mcq", "q": "What organ is the primary site of heat loss in the body?", "o": ["Kidneys", "Skin", "Lungs", "Heart"], "a": 1, "ex": {"ar": "الجلد هو السطح اللي بيحصل فيه الإشعاع والتوصيل والحمل والتبخر. الكلى بتطلع فضلات ومية، والرئة بتفقد جزء صغير مع النفس، والقلب بيضخ الدم.", "en": "All four heat loss processes, radiation, conduction, convection and evaporation, happen through the skin. The lungs lose a small share with each breath, and the kidneys and heart are not heat loss surfaces."}}, {"n": 6, "t": "pulse", "type": "mcq", "q": "The nurse's documentation indicates that a client has a pulse deficit of 14 beats. The pulse deficit is measured by:", "o": ["Assessing the apical pulse and the radial pulse for the same minute and subtracting the difference", "Subtracting the client's pulse rate from 100 (tachycardia) and reporting the difference", "Subtracting 60 (bradycardia) from the client's pulse rate and reporting the difference", "Assessing the apical pulse and 30 minutes later assessing the carotid pulse and subtracting the difference"], "a": 0, "ex": {"ar": "بنعدّ النبض القمي والكعبري في نفس الدقيقة، والفرق بينهم هو العجز. الطرح من 100 أو 60 مالوش علاقة، ومقارنة نبضين في وقتين مختلفين مش بتدي عجز الدقيقة.", "en": "Two pulses counted over the same minute, with the gap between them as the deficit. 100 and 60 are not reference points, and different times or a different artery cannot show how many beats were lost in one minute."}}, {"n": 7, "t": "bp", "type": "mcq", "q": "It is important to have the appropriate cuff size when taking the blood pressure. A cuff that is too large or too small may result in", "o": ["An incorrect reading", "Injury to the patient", "Prolonged pressure on the arm", "Loss of Korotkoff sounds"], "a": 0, "ex": {"ar": "الكف الصغير بيقرأ أعلى من الحقيقي والكبير أقل، فالرقم نفسه يبقى غلط. الإصابة مش من المقاس، والضغط المطول سببه سيب الكف منفوخ، وفقد الأصوات سببه الفجوة السمعية.", "en": "Too small a cuff reads falsely high and too large reads falsely low, so the number itself is wrong. Injury is not caused by cuff size, prolonged pressure comes from leaving the cuff inflated, and missing sounds come from an auscultatory gap."}}, {"n": 8, "t": "bp", "type": "mcq", "q": "What does the blood pressure measure?", "o": ["Flow of blood through the circulation", "Force of blood against arterial walls", "Force of blood against venous walls", "Flow of blood through the heart"], "a": 1, "ex": {"ar": "ضغط الدم هو قوة الدم على جدار الشرايين، وده اللي بنقيسه بالكف والمانومتر. التدفق مش ضغط، والوريد ضغطه أوطى بكتير، والتدفق في القلب اسمه cardiac output.", "en": "Blood pressure is the force of blood against arterial walls, which is what the cuff and manometer measure. Flow is a different measurement, venous pressure is far lower, and flow through the heart is cardiac output."}}, {"n": 9, "t": "temp", "type": "mcq", "q": "An elevation of the body temperature above normal is labeled", "o": ["Fever", "Hypothermia", "Hypertension", "Afebrile"], "a": 0, "ex": {"ar": "أي حرارة فوق المعدل الطبيعي (حوالي 36.5 إلى 37.5) اسمها حمى. الهايبوثرميا حرارة أقل من الطبيعي، والهايبرتشن ضغط عالي، والـ afebrile معناها مفيش حمى.", "en": "A temperature above the normal core range of about 36.5 to 37.5 degrees C is a fever. Hypothermia is below normal, hypertension is high blood pressure, and afebrile means no fever."}}, {"n": 10, "t": "temp", "type": "mcq", "q": "You have delegated vital signs to assistive personnel. The assistant informs you that the patient has just finished a bowl of hot soup. The nurse's most appropriate advice would be to:", "o": ["take a rectal temperature", "take the oral temperature as planned", "advise the patient to drink a glass of cold water", "wait 30 minutes and take an oral temperature"], "a": 3, "ex": {"ar": "الأكل السخن بيسخّن الفم، فالقياس فورًا هيطلع عالي. نسيب من 15 لـ 30 دقيقة قبل القياس الفموي. مفيش داعي للشرجي، والمية الباردة بتضيف تغيير تاني للفم.", "en": "Hot food warms the mouth, so waiting 15 to 30 minutes lets it return to baseline. The rectal route is unnecessary here, and cold water would only add a second change to the mouth."}}, {"n": 11, "t": "pulse", "type": "mcq", "q": "You notice that a teenager has an irregular pulse. The best action you should take includes:", "o": ["reading the history and physical", "assessing the apical pulse rate for 1 full minute", "auscultating for strength and depth of pulse", "asking whether the patient feels any palpitations or faintness of breath"], "a": 1, "ex": {"ar": "النبض غير المنتظم بنعدّه على القمة دقيقة كاملة عشان ما نضيّعش نبضات. التاريخ بيفسر السبب بس مش بيقيس، والقوة مش المطلوب، والأعراض مفيدة بس مش بتدي المعدل.", "en": "An irregular rhythm is counted at the apex for a full minute so no beats are missed. The history may explain the cause but does not measure the rate, quality is not the issue, and symptoms do not give the rate."}}, {"n": 12, "t": "resp", "type": "mcq", "q": "A postoperative patient is breathing rapidly. You should immediately:", "o": ["call the physician", "count the respirations", "assess the oxygen saturation", "ask the patient if he feels uncomfortable"], "a": 2, "ex": {"ar": "التنفس السريع بعد العملية بيشير لنقص الأكسجين، فبنقيس التشبع الأول. الاتصال بالطبيب قبل التقييم مش مفيد، وإعادة العد مش بتضيف، والسؤال عن الانزعاج مش بينفي نقص الأكسجين.", "en": "Fast breathing after surgery points to low oxygen, so saturation is checked first. Calling before assessing leaves the doctor with nothing to act on, counting again adds nothing, and asking about discomfort does not rule out low oxygen."}}, {"n": 13, "t": "temp", "type": "mcq", "q": "A patient has a head injury and damages the hypothalamus. Which vital sign will the nurse monitor most closely?", "o": ["Pulse", "Respirations", "Temperature", "Blood pressure"], "a": 2, "ex": {"ar": "الهيبوثالامس هو ترموستات الجسم، فهو اللي بيتحكم في الحرارة. النبض للقلب والجهاز العصبي الذاتي، والتنفس لاحتياج الأكسجين، والضغط للقلب والأوعية وحجم الدم.", "en": "The hypothalamus is the body's thermostat, so temperature is what it controls. Pulse is set by the heart and autonomic input, breathing responds to oxygen needs, and BP depends on the heart, vessels and volume."}}, {"n": 14, "t": "heat", "type": "mcq", "q": "A patient presents with heatstroke. The nurse uses cool packs, cooling blanket, and a fan. Which technique is the nurse using when the fan produces heat loss?", "o": ["Radiation", "Conduction", "Convection", "Evaporation"], "a": 2, "ex": {"ar": "الهوا المتحرك بياخد الحرارة، والمحاضرة بتعرف الحمل بأنه فقد الحرارة بتيارات الهوا زي المروحة. الإشعاع من غير هوا متحرك، والتوصيل لازم لمس، والتبخر تحول المية لبخار.", "en": "Moving air carries heat off the skin, which is convection. Radiation needs no moving air, conduction needs direct contact, and evaporation is water turning to vapour."}}, {"n": 15, "t": "heat", "type": "mcq", "q": "The patient has a temperature of 39.5 C. The nurse is attempting to lower temperature by providing tepid sponge baths and placing cool compresses in strategic body locations. Which technique is the nurse using to lower the patient's temperature?", "o": ["Radiation", "Conduction", "Convection", "Evaporation"], "a": 1, "ex": {"ar": "المية والكمادات بتلمس الجلد وتاخد منه الحرارة باللمس المباشر، وده التوصيل. الإشعاع من غير لمس، والحمل بهوا متحرك، والتبخر تحول المية لبخار.", "en": "Water and compresses touch the skin and take heat directly from it, which is conduction. Radiation needs no contact, convection is moving air, and evaporation is water turning to vapour."}}, {"n": 16, "t": "temp", "type": "mcq", "q": "The nurse is working the night shift on a surgical unit and is making 4:00 am rounds. The nurse notices that the patient's temperature is 96.8 F (36 C), whereas at 4:00 pm the preceding day, it was 98.6 F (37 C). What should the nurse do?", "o": ["Call the health care provider immediately to report a possible infection", "Administer medication to lower the temperature further", "Provide another blanket to conserve body temperature", "Realize that this is a normal temperature variation"], "a": 3, "ex": {"ar": "الحرارة أقل حوالي 3 الفجر وأعلى بعد العصر، فالفرق ده طبيعي. مفيش دليل عدوى، و36 مش عالية عشان ننزّلها، والبطانية مش مطلوبة.", "en": "Temperature is lowest around 3 AM and highest in the late afternoon, so this drop fits the normal daily rhythm. Nothing here points to infection, 36 degrees C is not high, and a blanket is not needed."}}, {"n": 17, "t": "temp", "type": "mcq", "q": "The patient requires routine temperature assessment but is confused, easily agitated, and has a history of seizures. Which route will the nurse use to obtain the patient's temperature?", "o": ["Oral", "Rectal", "Axillary", "Tympanic"], "a": 3, "ex": {"ar": "الطبلة سريعة وآمنة ومش محتاجة تعاون من مريض مشوش. الفم مش آمن مع التشنجات، والشرجي خطورته أعلى مع الانفعال، والإبط أقل دقة.", "en": "Tympanic is quick, safe and needs no cooperation from a confused or agitated patient. Oral is unsafe with seizures, rectal is risky with agitation, and axillary is the least accurate route."}}, {"n": 18, "t": "pulse", "type": "mcq", "q": "The patient is found to be unresponsive and not breathing. Which pulse site will the nurse use?", "o": ["Radial", "Apical", "Carotid", "Brachial"], "a": 2, "ex": {"ar": "السباتي مركزي وسهل الوصول وبيعبر عن نبض الأورطي. الكعبري طرفي وبيبقى ضعيف في نقص التروية، والقمي محتاج سماعة وتعري، والعضدي بيستخدم لضغط الدم.", "en": "The carotid is central, easy to reach and best reflects the pulsation of the aorta. The radial is peripheral and weak in poor circulation, the apical needs a stethoscope and undressing, and the brachial is used for blood pressure."}}, {"n": 19, "t": "bp", "type": "mcq", "q": "The patient's blood pressure is 140/60. Which value will the nurse record for the pulse pressure?", "o": ["60", "80", "140", "200"], "a": 1, "ex": {"ar": "ضغط النبض = الانقباضي − الانبساطي = 140 − 60 = 80. الستين هي الانبساطي، والـ140 هي الانقباضي، والـ200 مجموعهم.", "en": "Pulse pressure is systolic minus diastolic: 140 minus 60 equals 80. 60 is the diastolic, 140 is the systolic, and 200 is their sum."}}, {"n": 20, "t": "pulse", "type": "mcq", "q": "The nurse is caring for a patient who has a pulse rate of 48. His blood pressure is within normal limits. Which finding will help the nurse determine the cause of the patient's low heart rate?", "o": ["The patient has a fever", "The patient has possible hemorrhage or bleeding", "The patient has chronic obstructive pulmonary disease (COPD)", "The patient has calcium channel blockers or digitalis medication prescriptions"], "a": 3, "ex": {"ar": "أدوية القلب زي الديجوكسين وحاصرات الكالسيوم بتقلل النبض وده يفسر 48. الحمى والنزيف بيرفعوا النبض، والـCOPD بيمس التنفس ومش بيفسر نبض بطيء.", "en": "Cardiac drugs such as digoxin and calcium channel blockers slow the heart, which explains a rate of 48. Fever and bleeding raise the rate, and COPD affects breathing rather than pulse rate."}}, {"n": 21, "t": "bp", "type": "mcq", "q": "A nurse reviews blood pressures of several patients. Which finding will the nurse report as prehypertension?", "o": ["98/50 in a 7-year-old child", "115/70 in an infant", "120/80 in a middle-aged adult", "146/90 in an older adult"], "a": 2, "ex": {"ar": "في الكبار من 120/80 لحد 139/89 اسمها prehypertension. الـ98/50 منخفض لطفل، والـ115/70 طبيعي لرضيع، والـ146/90 ارتفاع ضغط.", "en": "In adults, 120/80 up to 139/89 is the prehypertension range. 98/50 is low for a child, 115/70 is normal for an infant, and 146/90 is hypertension."}}, {"n": 22, "t": "temp", "type": "mcq", "q": "The nurse is caring for an older-adult patient and notes that the temperature is 96.8 F (36 C). How will the nurse interpret this finding?", "o": ["The patient has hyperthermia", "The patient has a normal temperature", "The patient is suffering from hypothermia", "The patient is demonstrating increased metabolism"], "a": 1, "ex": {"ar": "الحرارة الطبيعية بتقل مع السن، وكبار السن كتير عندهم أقل من 36.4، فـ36 قراءة عادية. الهايبرثرميا أعلى من الطبيعي، والهايبوثرميا تشخيص مختلف، وزيادة التمثيل بترفع الحرارة.", "en": "Normal temperature falls with age, and older adults often run below 36.4 degrees C, so 36 is an ordinary reading. Hyperthermia is above normal, hypothermia is a different diagnosis, and increased metabolism raises temperature."}}, {"n": 23, "t": "factors", "type": "essay", "q": "List Factors Affecting Respirations (5 points)", "o": [], "a": null, "ex": {"ar": "الإجابة النموذجية من المحاضرة: السن (كبر سعة الرئة يقلل المعدل، وقلة مطاوعة الرئة مع السن ترفعه)، الأدوية (المخدرات تقلل المعدل والعمق، وموسعات الشعب تزيد القدرة على تحريك الهوا)، الضغط النفسي (بينشط السمبثاوي فيزيد المعدل والعمق)، المجهود (زيادة احتياج الأكسجين وثاني أكسيد الكربون والحرارة ترفع المعدل والعمق)، الارتفاع عن سطح البحر (نقص أكسجين الهوا يرفع المعدل والعمق)، النوع (الرجل سعة رئته أكبر فمعدله أقل)، وضع الجسم (الانحناء يعوق تبادل الغازات فيزيد المعدل والعمق)، والحمى (فقد حرارة من الرئة يرفع المعدل).", "en": "Model answer from the lecture: age, medications, stress, exercise, altitude, gender, body position and fever. Normal growth raises lung capacity and lowers the rate; narcotics decrease rate and depth; stress and exercise raise rate and depth; lower oxygen at altitude raises both; men have larger lung capacity and may have a lower rate; a slumped position impairs gas exchange; fever increases the rate because heat is lost through the lungs."}}, {"n": 24, "t": "factors", "type": "essay", "q": "List Factors Affecting Body Temperature (5 points)", "o": [], "a": null, "ex": {"ar": "الإجابة النموذجية من المحاضرة: السن (حديثي الولادة غير مستقرين وكبار السن أقل من 36.4)، البيئة (التعرض الشديد للحرارة أو البرودة يغيّر الحرارة)، وقت اليوم (أقل حوالي 3 الفجر وأعلى من 5 لـ 7 مساءً، والفرق ممكن يوصل 2 درجة)، المجهود (يرفع الحرارة، والمجهود العنيف ممكن يوصلها 40)، الضغط النفسي (زيادة الإبينفرين والنورإبينفرين ترفع معدل التمثيل والحرارة)، الهرمونات (البروجستيرون يرفع 0.3–0.6 درجة عند التبويض، والثيروكسين والإبينفرين يرفعوا الحرارة)، وطريقة القياس (التدخين أو الأكسجين بالقناع أو السوائل الساخنة والباردة تغيّر قراءة الفم).", "en": "Model answer from the lecture: age, environment, time of day, exercise, stress, hormones and measurement. Newborns are unstable and older adults often run below 36.4; extreme heat or cold alters temperature; the low point is around 3 AM and the peak from 5 to 7 PM with up to 2 degrees C variation; exercise raises it, up to 40 degrees C with strenuous exercise; stress raises metabolic rate through epinephrine and norepinephrine; progesterone raises it 0.3 to 0.6 degrees C at ovulation; and smoking, oxygen by mask or cannula, and hot or cold drinks alter an oral reading."}}, {"n": 25, "t": "factors", "type": "essay", "q": "List Factors Affecting Pulse (5 points)", "o": [], "a": null, "ex": {"ar": "الإجابة النموذجية من المحاضرة، وهي بتذكر ثلاث عوامل بس: السن (معدل الرضيع من 100 لـ 160، والبالغ من 60 لـ 100)، الجهاز العصبي الذاتي (الباراسمبثاوي يقلل النبض والسمبثاوي يزيده مع الألم والقلق والمجهود والحمى والكافيين وتغير حجم الدم)، والأدوية (الديجوكسين يقلل النبض، ومدرات البول ممكن تسبب زيادة انعكاسية، والأتروبين يزيد النبض، وحاصرات بيتا زي البروبرانولول تقلله). المحاضرة فيها ثلاث عوامل، فمفيش حاجة زيادة اتضافت.", "en": "Model answer from the lecture, which lists three factors only: age (infants 100 to 160, adults 60 to 100), the autonomic nervous system (parasympathetic input slows the rate, sympathetic activation with pain, anxiety, exercise, fever, caffeine and volume change raises it), and medications (digoxin slows it, diuretics may cause a reflex increase, atropine raises it, beta blockers such as propranolol lower it)."}}, {"n": 26, "t": "factors", "type": "essay", "q": "List Factors Affecting Blood Pressure (5 points)", "o": [], "a": null, "ex": {"ar": "الإجابة النموذجية من المحاضرة: السن (الضغط بيزيد مع الطفولة والوزن والطول، وفي الكبار بيزيد الانقباضي أكتر من الانبساطي فضغط النبض يتسع)، الجهاز العصبي الذاتي (السمبثاوي يزيد معدل القلب وقوة الانقباض ومقاومة الأوعية وحجم الدم)، حجم الدم المنتشر (النقص بيقلل الضغط والزيادة بترفعه)، الأدوية (مدرات البول والمسكنات المخدرة وأدوية الضغط)، والتقلبات الطبيعية (الضغط بيزيد مع انتهاء الشهيق ويقل مع الشهيق، وفيه نمط يومي ثابت).", "en": "Model answer from the lecture: age, the autonomic nervous system, circulating volume, medications and normal fluctuations. BP rises through childhood with height and weight, and in adults the systolic rises more than the diastolic so pulse pressure widens; sympathetic activity raises heart rate, contractility, vascular resistance and blood volume; a decrease in circulating volume lowers BP and excess raises it; diuretics, narcotic analgesics and antihypertensives change it; and BP rises during expiration, falls during inspiration, with a circadian pattern."}}];
+const TOPICS = {"pulse": "النبض", "resp": "التنفس", "bp": "ضغط الدم", "temp": "الحرارة", "heat": "فقد الحرارة", "factors": "العوامل المؤثرة"};
+const LETTERS = ["أ","ب","ج","د"];
+let sel = [], idx = 0;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const mcqCount = DATA.filter(q=>q.type!=="essay").length;
+const essayCount = DATA.filter(q=>q.type==="essay").length;
+
+function noteStart(){
+  const byType = {};
+  DATA.forEach(q=>{ const k=q.type; byType[k]=(byType[k]||0)+1; });
+  const bits = [];
+  if(byType.mcq) bits.push("اختيار من متعدد <b>"+byType.mcq+"</b>");
+  if(byType.tf) bits.push("صح / غلط <b>"+byType.tf+"</b>");
+  if(byType.essay) bits.push("كتابة <b>"+byType.essay+"</b>");
+  $("startNote").innerHTML = bits.join(" · ")+".<br>المجموع <b>"+DATA.length+"</b> سؤال، منهم <b>"+mcqCount+"</b> بتتحسب في الدرجة"+
+    (essayCount? " و <b>"+essayCount+"</b> أسئلة كتابة بتتعرض إجابتها النموذجية في التصحيح." : ".");
+  $("go").textContent = "ابدأ ("+DATA.length+" سؤال)";
+}
+
+function start(){
+  sel = DATA.map(()=>null); idx = 0;
+  $("start").classList.add("hide");
+  $("result").classList.add("hide");
+  $("review").innerHTML = "";
+  $("quiz").classList.remove("hide");
+  paint();
+}
+
+function paint(){
+  const q = DATA[idx];
+  const done = sel.filter(v=>v!==null).length;
+  $("qCount").textContent = "سؤال "+(idx+1)+" من "+DATA.length;
+  $("qDone").textContent = "إجابات: "+done;
+  $("bar").style.width = (idx/DATA.length*100)+"%";
+  $("qTags").innerHTML =
+    '<span class="tag">'+esc(TOPICS[q.t])+'</span>'+
+    (q.type==="tf" ? '<span class="tag grey">صح / غلط</span>' : "")+
+    (q.type==="essay" ? '<span class="tag grey">سؤال كتابة</span>' : "")+
+    '<span class="tag grey">في الورقة: سؤال '+q.n+'</span>';
+  $("qEn").textContent = q.q;
+  if(q.sub){ $("qSub").textContent = q.sub; $("qSub").classList.remove("hide"); }
+  else { $("qSub").textContent = ""; $("qSub").classList.add("hide"); }
+  const box = $("qOpts");
+  if(q.type==="essay"){
+    box.innerHTML = '<div class="note">ده سؤال كتابة من ورقة د. منى — اكتب إجابتك في دماغك أو على ورقة، والإجابة النموذجية هتظهرلك في التصحيح. مش بيتحسب في الدرجة.</div>';
+  } else {
+    box.innerHTML = q.o.map((o,i)=>
+      '<button type="button" class="opt '+(sel[idx]===i?"sel":"")+'" data-i="'+i+'">'+
+      '<span class="mark">'+LETTERS[i]+'</span><span class="txt">'+esc(o)+'</span></button>').join("");
+    [...box.children].forEach(b=>b.onclick=()=>{ sel[idx]=+b.dataset.i; paint(); });
+  }
+  $("prev").disabled = idx===0;
+  $("prev").style.opacity = idx===0?.4:1;
+  $("next").textContent = idx===DATA.length-1 ? "خلّص واعرض النتيجة" : "التالي";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("prev").onclick = ()=>{ if(idx>0){ idx--; paint(); } };
+$("next").onclick = ()=>{ if(idx<DATA.length-1){ idx++; paint(); } else finish(); };
+
+function topicStats(){
+  const t = {};
+  DATA.forEach((q,i)=>{
+    if(q.type==="essay") return;
+    t[q.t] = t[q.t] || {ok:0,total:0,wrong:[]};
+    t[q.t].total++;
+    if(sel[i]===q.a) t[q.t].ok++;
+    else t[q.t].wrong.push(i+1);
+  });
+  return t;
+}
+
+function finish(){
+  let ok=0, bad=0, na=0, essay=0;
+  DATA.forEach((q,i)=>{
+    if(q.type==="essay"){ essay++; return; }
+    if(sel[i]===null){ na++; return; }
+    if(sel[i]===q.a) ok++; else bad++;
+  });
+  const tot = ok+bad+na;
+  const pct = tot ? Math.round(ok/tot*100) : 0;
+  $("pct").textContent = pct+"%";
+  $("ring").style.setProperty("--p", pct+"%");
+  $("scoreLine").textContent = ok+" من "+tot;
+  $("sOk").textContent = ok; $("sBad").textContent = bad;
+  $("sNa").textContent = na; $("sEssay").textContent = essay;
+
+  const t = topicStats();
+  const keys = Object.keys(t).sort((a,b)=>(t[a].ok/t[a].total)-(t[b].ok/t[b].total));
+  $("topics").innerHTML = keys.map(k=>{
+    const p = Math.round(t[k].ok/t[k].total*100);
+    const cls = p>=75 ? "good" : (p>=50 ? "mid" : "weak");
+    return '<div class="topic"><div class="row"><span>'+esc(TOPICS[k])+'</span><span>'+p+'% · '+t[k].ok+' من '+t[k].total+'</span></div>'+
+      '<div class="tbar"><i class="'+cls+'" style="width:'+p+'%"></i></div></div>';
+  }).join("");
+
+  const weak = keys.filter(k=>t[k].ok<t[k].total);
+  if(!weak.length){
+    $("advice").innerHTML = "<b>ممتاز.</b> كل الأسئلة اللي جاوبتها صح. أعد الكويز تاني بعد مراجعة سريعة، وشوف أسئلة الكتابة في التصحيح.";
+  } else {
+    $("advice").innerHTML = "أهم حاجة تراجعها:<br>"+weak.slice(0,3).map(k=>
+      "<b>"+esc(TOPICS[k])+"</b> — "+(t[k].total-t[k].ok)+" غلط من "+t[k].total).join("<br>");
+  }
+  const wrongAll = [];
+  DATA.forEach((q,i)=>{ if(q.type!=="essay" && sel[i]!==null && sel[i]!==q.a) wrongAll.push(i+1); });
+  const naAll = [];
+  DATA.forEach((q,i)=>{ if(q.type!=="essay" && sel[i]===null) naAll.push(i+1); });
+  let wl = "";
+  if(wrongAll.length) wl += "غلط في: <b>"+wrongAll.join("، ")+"</b>";
+  if(naAll.length) wl += (wl?"<br>":"")+"سيبت من غير إجابة: <b>"+naAll.join("، ")+"</b>";
+  $("wronglist").innerHTML = wl;
+
+  $("quiz").classList.add("hide");
+  $("result").classList.remove("hide");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function reviewCard(q,i){
+  const mine = sel[i];
+  const isEssay = q.type==="essay";
+  const state = isEssay ? "essay" : (mine===null ? "na" : (mine===q.a ? "ok" : "bad"));
+  const pill = state==="ok" ? '<span class="pill ok">صح</span>'
+    : state==="bad" ? '<span class="pill bad">غلط</span>'
+    : state==="na" ? '<span class="pill na">بدون إجابة</span>'
+    : '<span class="pill na">كتابة</span>';
+  const opts = isEssay ? "" : q.o.map((o,j)=>{
+    let cls = "opt";
+    if(j===q.a) cls += " ok"; else if(j===mine) cls += " bad";
+    return '<div class="'+cls+'"><span class="mark">'+LETTERS[j]+'</span><span class="txt">'+esc(o)+'</span></div>';
+  }).join("");
+  return '<div class="rev">'+
+    '<div class="head"><div style="font-weight:800;font-size:13px;color:var(--ink-dim)">سؤال '+(i+1)+' · في الورقة: '+q.n+'</div>'+pill+'</div>'+
+    '<div class="tags"><span class="tag">'+esc(TOPICS[q.t])+'</span></div>'+
+    '<div class="q-en">'+esc(q.q)+'</div>'+
+    (q.sub ? '<div class="q-sub">'+esc(q.sub)+'</div>' : "")+
+    '<div class="opts">'+opts+'</div>'+
+    (isEssay ? "" : '<div class="ans"><div class="lbl">الإجابة الصح</div><div class="val">'+LETTERS[q.a]+' — '+esc(q.o[q.a])+'</div></div>')+
+    '<div class="ex"><div class="lbl">'+(isEssay?"الإجابة النموذجية":"الشرح")+'</div>'+
+      '<p>'+esc(q.ex.ar)+'</p><p class="en">'+esc(q.ex.en)+'</p></div>'+
+    '<div class="src">Quiz '+1+' — د. منى عبد الرحمن · بالنص زي ما في الورقة</div>'+
+  '</div>';
+}
+
+function showReview(onlyWrong){
+  const html = DATA.map((q,i)=>[q,i]).filter(([q,i])=>{
+    if(!onlyWrong) return true;
+    if(q.type==="essay") return false;
+    return sel[i]!==q.a;
+  }).map(([q,i])=>reviewCard(q,i)).join("");
+  $("review").innerHTML = html || '<div class="card">مفيش أخطاء 👌</div>';
+  $("review").scrollIntoView({behavior:"smooth"});
+}
+$("showAll").onclick = ()=>showReview(false);
+$("showWrong").onclick = ()=>showReview(true);
+$("again").onclick = ()=>{ $("result").classList.add("hide"); $("review").innerHTML=""; $("start").classList.remove("hide"); noteStart(); window.scrollTo({top:0,behavior:"smooth"}); };
+$("go").onclick = start;
+
+const themeBtn = $("themeBtn");
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme", t);
+  themeBtn.textContent = t==="night" ? "☾ نايت" : "☀ نهار";
+  try{ localStorage.setItem("monaQuizTheme-quiz-1", t); }catch(e){}
+}
+themeBtn.onclick = ()=>applyTheme(document.documentElement.getAttribute("data-theme")==="night"?"day":"night");
+try{ const saved = localStorage.getItem("monaQuizTheme-quiz-1"); if(saved) applyTheme(saved); }catch(e){}
+
+noteStart();
+</script>
+</body>
+</html>
