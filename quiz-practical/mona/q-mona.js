@@ -284,7 +284,7 @@ q:"For each diagnosis, write an appropriate client outcome. Diagnosis: Altered o
 qa:"اكتب النتيجة المتوقعة للمريض (client outcome) للتشخيص: altered oral mucous membrane related to poor oral hygiene.",
 o:[],
 a:null,
-ex:{ar:"الإجابة النموذجية: The patient will maintain intact oral mucous membranes without inflammation or lesions — المريض يحافظ على غشاء مخاطي سليم للفم من غير التهاب أو تقرحات. النتيجة بتتكلم عن سلامة الغشاء المخاطي للفم مباشرةً، وبتحدد إنه يفضل سليم من غير التهاب أو تقرحات.",
+ex:{ar:"الإجابة النموذجية: المريض يحافظ على غشاء مخاطي سليم للفم من غير التهاب أو تقرحات (intact oral mucous membranes without inflammation or lesions). النتيجة بتتكلم عن سلامة الغشاء المخاطي للفم مباشرةً، وبتحدد إنه يفضل سليم من غير التهاب أو تقرحات.",
 en:"Model answer: The patient will maintain intact oral mucous membranes without inflammation or lesions. The outcome directly addresses the oral mucous membrane by stating that it will remain intact without inflammation or lesions."}},
 
 {id:"M37",sec:"mona",lec:"mona2",slide:"1",type:"essay",
@@ -292,7 +292,7 @@ q:"For each diagnosis, write an appropriate client outcome. Diagnosis: Risk for 
 qa:"اكتب النتيجة المتوقعة للمريض (client outcome) للتشخيص: risk for impaired skin integrity related to abdominal incision.",
 o:[],
 a:null,
-ex:{ar:"الإجابة النموذجية: The patient's incision site will remain clean, dry, and intact without signs of infection — مكان الجرح يفضل نظيف وجاف وسليم من غير علامات عدوى. النتيجة بتحدد معايير واضحة لمكان الجرح.",
+ex:{ar:"الإجابة النموذجية: مكان الجرح يفضل نظيف وجاف وسليم من غير علامات عدوى (clean, dry, and intact without signs of infection). النتيجة بتحدد معايير واضحة لمكان الجرح.",
 en:"Model answer: The patient's incision site will remain clean, dry, and intact without signs of infection. The outcome sets clear criteria for the incision site: it will remain clean, dry, and intact, without signs of infection."}},
 
 {id:"M38",sec:"mona",lec:"mona2",slide:"1",type:"essay",
@@ -300,6 +300,6 @@ q:"For each diagnosis, write an appropriate client outcome. Diagnosis: Constipat
 qa:"اكتب النتيجة المتوقعة للمريض (client outcome) للتشخيص: constipation related to insufficient fiber intake in the diet.",
 o:[],
 a:null,
-ex:{ar:"الإجابة النموذجية: The patient will have soft, formed bowel movements every 1 to 2 days without straining — المريض هيبقى عنده براز لين ومتماسك كل يوم لِ يومين من غير إجهاد. النتيجة بتحدد نمط إخراج واضح وقابل للقياس.",
+ex:{ar:"الإجابة النموذجية: المريض هيبقى عنده براز لين ومتماسك كل يوم لِ يومين من غير إجهاد (soft, formed bowel movements every 1 to 2 days without straining). النتيجة بتحدد نمط إخراج واضح وقابل للقياس.",
 en:"Model answer: The patient will have soft, formed bowel movements every 1 to 2 days without straining. The outcome describes a measurable bowel pattern: soft, formed bowel movements every 1 to 2 days without straining."}}
 );
