@@ -797,7 +797,9 @@ document.getElementById("coverDesc").textContent =
 (function openOnQuestions(){
   try{
     if(loadProgress()){ resumeQuiz(); return; }
-    startLecture(0);
+    /* من غير حفظ: فتح الصفحة لوحده مش بيكتب تقدّم، عشان ما يمسحش تقدّم مادة تانية */
+    state.scope = 0; state.submitted = false; state.pos = 0; state.reviewOnly = false;
+    buildOrder(); show("quiz"); renderQ();
   }catch(e){
     try{ show("cover"); }catch(_e){}
   }
