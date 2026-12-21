@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كويزات بنوك الأسئلة — كل المواد</title>
+<style>
+  :root{
+    --navy:#0b1b33; --navy2:#132a4d; --gold:#c8a24a; --gold2:#e6c97a;
+    --ink:#0d1b2a; --muted:#5a6b80; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:22px 16px 40px;
+    font-family:"Segoe UI","Tahoma","Noto Naskh Arabic","Geeza Pro",system-ui,sans-serif;
+    background:
+      radial-gradient(900px 500px at 15% -10%, #1c3a66 0%, transparent 60%),
+      radial-gradient(700px 420px at 100% 0%, #2a4a78 0%, transparent 55%),
+      linear-gradient(180deg,#0b1b33 0%,#0e2445 45%,#0b1b33 100%);
+    color:#eef3fb; min-height:100vh;
+  }
+  .wrap{max-width:720px; margin:0 auto}
+  header{text-align:center; margin:6px 0 22px}
+  .uni{color:var(--gold2); font-size:13px; letter-spacing:.4px}
+  .col{color:#b9c8dd; font-size:12px; margin-top:2px}
+  h1{
+    font-size:26px; margin:12px 0 6px; line-height:1.35;
+    background:linear-gradient(90deg,#f2dfa8,#c8a24a 60%,#f2dfa8);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .sub{color:#a9bbd4; font-size:14px; margin:0}
+  .stats{display:flex; gap:10px; justify-content:center; margin:18px 0 22px; flex-wrap:wrap}
+  .stat{
+    background:rgba(255,255,255,.06); border:1px solid rgba(200,162,74,.35);
+    border-radius:14px; padding:10px 18px; text-align:center; min-width:104px;
+    backdrop-filter:blur(6px);
+  }
+  .stat b{display:block; font-size:20px; color:#fff}
+  .stat span{font-size:11px; color:#a9bbd4}
+  .grid{display:grid; gap:12px}
+  a.card{
+    display:flex; align-items:center; gap:14px; text-decoration:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(244,247,252,.97));
+    color:var(--ink); border-radius:16px; padding:15px 16px;
+    border:1px solid rgba(200,162,74,.45);
+    box-shadow:0 8px 22px rgba(3,12,26,.35);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  a.card:active{transform:scale(.985)}
+  .n{
+    flex:0 0 38px; height:38px; border-radius:11px; display:grid; place-items:center;
+    background:linear-gradient(160deg,var(--navy2),var(--navy)); color:var(--gold2);
+    font-weight:700; font-size:15px;
+  }
+  .t{flex:1; min-width:0}
+  .t b{display:block; font-size:16px; font-weight:700}
+  .t small{color:var(--muted); font-size:12.5px}
+  .go{color:var(--gold); font-size:20px; font-weight:700}
+  footer{
+    margin-top:26px; text-align:center; color:#8fa3bf; font-size:12px; line-height:1.8;
+  }
+  footer a{color:#c8a24a; text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="uni">كلية التمريض · جامعة بورسعيد</div>
+    <div class="col">الفرقة الأولى · الفصل الدراسي الأول 2026/2027</div>
+    <h1>كويزات بنوك الأسئلة</h1>
+    <p class="sub">نفس أسئلة بنوك الأسئلة، كويز تفاعلي لكل مادة — يفتح على طول من اللينك.</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>9</b><span>مواد</span></div>
+    <div class="stat"><b>2,614</b><span>سؤال</span></div>
+    <div class="stat"><b>+80</b><span>محاضرة</span></div>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="fundamentals-theory.html">
+      <span class="n">1</span>
+      <span class="t"><b>أساسيات التمريض 1 — نظري</b><small>318 سؤال · 9 محاضرات</small></span>
+      <span class="go">‹</span>
+    </a>
+    <a class="card" href="fundamentals-practical.html">
+      <span class="n">2</span>
+      <span class="t"><b>أساسيات التمريض 1 — عملي</b><small>310 سؤال · 12 محاضرة</small></span>
+      <span class="go">‹</span>
+    </a>
+    <a class="card" href="anatomy.html">
+      <span class="n">3</span>
+      <span class="t"><b>تشريح</b><small>336 سؤال · 11 محاضرة</small></span>
+      <span class="go">‹</span>
+    </a>
+    <a class="card" href="physiology.html">
+      <span class="n">4</span>
+      <span class="t"><b>علم وظائف الأعضاء</b><small>180 سؤال · 6 محاضرات</small></span>
+      <span class="go">‹</span>
+    </a>
+    <a class="card" href="ethics.html">
+      <span class="n">5</span>
+      <span class="t"><b>أخلاقيات المهنة والتشريعات</b><small>203 سؤال · 7 محاضرات</small></span>
+      <span class="go">‹</span>
+    </a>
+    <a class="card" href="communication.html">
+      <span class="n">6</span>
+      <span class="t"><b>مهارات التواصل</b><small>201 سؤال · 7 محاضرات</small></span>
+      <span class="go">‹</span>
+    </a>
+    <a class="card" href="quality.html">
+      <span class="n">7</span>
+      <span class="t"><b>علم الجودة</b><small>178 سؤال · 6 محاضرات</small></span>
+      <span class="go">‹</span>
+    </a>
+    <a class="card" href="self-development.html">
+      <span class="n">8</span>
+      <span class="t"><b>تنمية ذاتية</b><small>180 سؤال · 6 محاضرات</small></span>
+      <span class="go">‹</span>
+    </a>
+    <a class="card" href="english.html">
+      <span class="n">9</span>
+      <span class="t"><b>لغة إنجليزية 1</b><small>808 سؤال · 8 محاضرات</small></span>
+      <span class="go">‹</span>
+    </a>
+  </div>
+
+  <footer>
+    كل مادة لوحدها: تحل، تتصحح، تشوف درجتك، وفي الآخر مراجعة كل سؤال بإجابته وشرحه.<br>
+    <a href="https://nursinghub2026.github.io/">منصة FOUNDATIONS</a>
+  </footer>
+</div>
+</body>
+</html>
