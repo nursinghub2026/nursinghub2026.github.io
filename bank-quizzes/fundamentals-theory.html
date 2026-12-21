@@ -389,7 +389,8 @@ var state = { scope:-1, order:[], pos:0, ans:new Array(TOTAL).fill(null), submit
               essayAns:{}, results:{}, lastView:"cover" };
 
 /* ---------- حفظ التقدم على الجهاز ---------- */
-var SAVE_KEY = "qz3-eng1-progress-v1";
+var SAVE_KEY = "qz3-ftheory-progress-v1";
+
 var SAVE_OK = (function(){ try{ localStorage.setItem("qz3-probe","1"); localStorage.removeItem("qz3-probe"); return true; }catch(e){ return false; } })();
 function saveProgress(){
   if(!SAVE_OK) return;
@@ -447,6 +448,18 @@ function refreshCover(){
       : ("متجاوب " + arNum(tot) + " من " + arNum(TOTAL) + " على المحاضرات");
   }
 }
+var LEGACY_KEY = "qz3-eng1-progress-v1";
+/* ---------- مفتاح تقدّم خاص بالمادة: نتبنّى تقدّم قديم لو طوله مطابق للمادة دي بس ---------- */
+(function adoptLegacyProgress(){
+  try{
+    if(!SAVE_OK) return;
+    if(localStorage.getItem(SAVE_KEY)) return;
+    var raw = localStorage.getItem(LEGACY_KEY);
+    if(!raw) return;
+    var d = JSON.parse(raw);
+    if(d && d.v === 1 && d.ans && d.ans.length === TOTAL){ localStorage.setItem(SAVE_KEY, raw); }
+  }catch(e){}
+})();
 (function restoreProgress(){
   var d = loadProgress(); if(!d) return;
   state.ans = d.ans.map(function(v){ return (v===0||v===1||v===2||v===3) ? v : null; });
